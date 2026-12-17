@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מצגת · עין התנשמת | חט"ב אלזהראא – נצרת</title>
+<link rel="icon" href="assets/logo-transparent.png">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  html, body { height: 100%; overflow: hidden; background: #050b12; }
+  .stage { position: fixed; inset: 0; display: grid; place-items: center; }
+  .deck { width: 1600px; height: 900px; position: relative; transform-origin: center center; flex: none; }
+  .slide {
+    position: absolute; inset: 0; overflow: hidden; border-radius: 6px;
+    background: var(--paper); color: var(--ink);
+    padding: 80px 100px; display: flex; flex-direction: column;
+    opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s;
+  }
+  .slide.on { opacity: 1; visibility: visible; }
+  .slide .notes { display: none; }
+  .anim { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+  .slide.on .anim { opacity: 1; transform: none; }
+  .slide.on .anim:nth-child(2) { transition-delay: .1s } .slide.on .anim:nth-child(3) { transition-delay: .2s }
+  .slide.on .anim:nth-child(4) { transition-delay: .3s } .slide.on .anim:nth-child(5) { transition-delay: .4s }
+  .slide.on .anim:nth-child(6) { transition-delay: .5s }
+  .d1 { transition-delay: .15s !important } .d2 { transition-delay: .3s !important } .d3 { transition-delay: .45s !important } .d4 { transition-delay: .6s !important } .d5 { transition-delay: .75s !important }
+
+  .dark { background: radial-gradient(ellipse at 75% 10%, #1b3550 0%, transparent 60%), linear-gradient(180deg, #08131f, #0d1b2a); color: #e6edf3; }
+  .kicker { font-weight: 700; font-size: 22px; color: var(--crimson); display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .kicker::before { content: ""; width: 34px; height: 4px; border-radius: 4px; background: currentColor; }
+  .dark .kicker { color: var(--gold); }
+  h2.t { font-size: 66px; margin-bottom: 18px; }
+  .lead { font-size: 28px; color: var(--ink-2); max-width: 1150px; line-height: 1.5; }
+  .dark .lead { color: #b9c7d4; }
+  .foot { position: absolute; bottom: 30px; right: 100px; left: 100px; display: flex; justify-content: space-between; align-items: center; font-size: 17px; color: var(--muted); }
+  .foot img { height: 40px; }
+  .dark .foot { color: #6f8396; }
+  .dark .foot img { background: #fff; border-radius: 8px; padding: 2px 6px; }
+  .pgn { font-variant-numeric: tabular-nums; }
+
+  /* כותרת */
+  .s-title { padding: 0; }
+  .s-title .sky { position: absolute; inset: 0; background: linear-gradient(180deg, #08131f 0%, #0d1f33 45%, #1b3550 70%, #2a3b3a 85%, #1a2b20 100%); }
+  .s-title .moon { position: absolute; top: 90px; left: 120px; width: 90px; height: 90px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffbe8, #f3e3b0 60%, #d8c58c); box-shadow: 0 0 80px 24px rgba(255,240,190,.2); }
+  .s-title .hills { position: absolute; bottom: 0; left: 0; width: 100%; height: 260px; }
+  .s-title .tin { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr 1fr; height: 100%; padding: 70px 100px; align-items: center; gap: 30px; }
+  .s-title .chip { display: inline-flex; align-items: center; gap: 14px; background: #fff; color: var(--ink); border-radius: 99px; padding: 8px 24px 8px 8px; font-size: 22px; font-weight: 500; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+  .s-title .chip img { height: 64px; }
+  .s-title h1 { white-space: nowrap; font-size: 128px; line-height: 1; margin: 34px 0 16px; background: linear-gradient(90deg, #fff 10%, var(--gold-l) 60%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .s-title .tag { font-size: 38px; color: #e8eef5; line-height: 1.3; font-family: var(--f-display); }
+  .s-title .who { margin-top: 40px; font-size: 22px; color: #b9c7d4; }
+  .s-title .who b { color: var(--gold-l); font-weight: 700; }
+  .s-title .dr svg { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); animation: hov 4s ease-in-out infinite; }
+  @keyframes hov { 50% { transform: translateY(-14px); } }
+
+  /* כרטיסים */
+  .cards { display: grid; gap: 28px; margin-top: auto; margin-bottom: 70px; }
+  .c3 { grid-template-columns: repeat(3, 1fr); }
+  .c4 { grid-template-columns: repeat(4, 1fr); }
+  .card2 { background: #fff; border-radius: 26px; padding: 34px; box-shadow: var(--shadow); }
+  .card2 .ic { width: 76px; height: 76px; border-radius: 22px; display: grid; place-items: center; margin-bottom: 20px; }
+  .card2 .ic svg { width: 42px; height: 42px; }
+  .card2 h3 { font-size: 36px; margin-bottom: 8px; }
+  .card2 p { font-size: 23px; color: var(--ink-2); margin: 0; line-height: 1.45; }
+
+  /* שרשרת רעל */
+  .chain { display: flex; align-items: center; justify-content: center; gap: 22px; margin: auto 0 90px; }
+  .node { text-align: center; width: 230px; }
+  .node .o { width: 170px; height: 170px; border-radius: 50%; margin: 0 auto 18px; display: grid; place-items: center; font-size: 76px; background: #fff; box-shadow: var(--shadow); border: 5px solid var(--line); }
+  .node b { font-size: 30px; display: block; font-family: var(--f-display); font-weight: 400; }
+  .node span { font-size: 21px; color: var(--ink-2); }
+  .node.bad .o { border-color: var(--crimson); background: #fff3f6; }
+  .arr { font-size: 56px; color: var(--crimson); font-weight: 900; margin-top: -60px; }
+  .victims { display: grid; gap: 10px; }
+  .victims div { background: #fff3f6; border: 2px solid #f6c5d1; border-radius: 16px; padding: 10px 20px; font-size: 25px; font-weight: 700; color: var(--crimson-d); display: flex; gap: 12px; align-items: center; }
+
+  /* משמרות */
+  .s-shift { padding: 0; flex-direction: row; }
+  .half { flex: 1; padding: 90px 80px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+  .half.n { background: linear-gradient(160deg, #1a1f4a, #0d1b2a); color: #e6e9f7; }
+  .half.d { background: linear-gradient(160deg, #fff3d6, #fdd98f); color: #4a2f08; }
+  .half .big { width: 150px; height: 150px; margin-bottom: 30px; }
+  .half small { font-size: 26px; font-weight: 700; opacity: .8; }
+  .half h3 { font-size: 84px; margin: 4px 0 24px; }
+  .half ul { font-size: 29px; line-height: 1.6; padding-right: 30px; margin: 0; }
+  .half .fun { margin-top: 28px; background: rgba(255,255,255,.6); border-radius: 18px; padding: 16px 22px; font-size: 24px; font-weight: 500; }
+  .shift-top { position: absolute; top: 40px; right: 0; left: 0; text-align: center; z-index: 2; }
+  .shift-top span { background: var(--ink); color: var(--gold-l); padding: 10px 30px; border-radius: 99px; font-size: 26px; font-family: var(--f-display); }
+
+  /* שאלה */
+  .s-q { justify-content: center; align-items: center; text-align: center; }
+  .s-q .q { font-size: 110px; line-height: 1.1; }
+  .s-q .q em { font-style: normal; color: var(--gold); }
+  .s-q .ans { margin-top: 50px; font-size: 36px; color: #b9c7d4; max-width: 1150px; }
+  .s-q .ans b { color: #fff; }
+
+  /* רחפן */
+  .s-drone { padding-bottom: 40px; }
+  .s-drone .dwrap { flex: 1; display: grid; place-items: center; margin-top: -20px; }
+  .s-drone svg { width: 1240px; height: auto; }
+  .dl-pill { fill: #fff; stroke: #e2d6c1; stroke-width: 1.5; }
+  .dl-num { fill: var(--crimson); }
+  .dl-numt { fill: #fff; font: 800 17px Heebo, sans-serif; }
+  .dl-text { fill: var(--ink); font: 700 16.5px Heebo, sans-serif; }
+  .dl-line { stroke: #8d9a92; stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .dl-arrow { fill: #8d9a92; }
+  .dl-ring { fill: none; stroke: none; }
+
+  /* שלבים */
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin: auto 0 80px; position: relative; }
+  .steps::before { content: ""; position: absolute; top: 62px; right: 10%; left: 10%; height: 4px; background: repeating-linear-gradient(90deg, var(--gold) 0 14px, transparent 14px 24px); }
+  .step { text-align: center; position: relative; }
+  .step .o { width: 128px; height: 128px; border-radius: 50%; margin: 0 auto 22px; display: grid; place-items: center; background: #fff; border: 5px solid var(--gold); box-shadow: var(--shadow); }
+  .step .o svg { width: 58px; height: 58px; }
+  .step .n { position: absolute; top: -6px; left: calc(50% - 74px); width: 44px; height: 44px; border-radius: 50%; background: var(--crimson); color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 22px; }
+  .step h3 { font-size: 32px; margin-bottom: 8px; }
+  .step p { font-size: 21px; color: var(--ink-2); margin: 0; line-height: 1.45; }
+
+  /* AI */
+  .ai2 { display: grid; grid-template-columns: 1fr 1.15fr; gap: 50px; margin-top: 20px; flex: 1; align-items: center; }
+  .learn { display: grid; gap: 20px; }
+  .learn div { display: flex; gap: 20px; align-items: flex-start; }
+  .learn b { width: 58px; height: 58px; flex: none; border-radius: 50%; background: var(--ink); color: var(--gold-l); display: grid; place-items: center; font-size: 26px; }
+  .learn h4 { font-size: 30px; margin: 4px 0 2px; }
+  .learn p { font-size: 21px; color: var(--ink-2); margin: 0; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .tile { position: relative; border-radius: 18px; overflow: hidden; border: 5px solid var(--green); aspect-ratio: 1; }
+  .tile.fp { border-color: var(--kestrel); }
+  .tile.rej { border-color: #9a968f; border-style: dashed; filter: grayscale(.8); }
+  .tile canvas { width: 100%; height: 100%; display: block; }
+  .tile .lb { position: absolute; top: 10px; right: 10px; background: var(--green); color: #fff; font-weight: 800; font-size: 20px; padding: 2px 12px; border-radius: 10px; }
+  .tile.fp .lb { background: var(--kestrel); } .tile.rej .lb { background: #7b7873; }
+  .tile .tr { position: absolute; bottom: 0; right: 0; left: 0; padding: 6px 12px; background: linear-gradient(0deg, rgba(0,0,0,.75), transparent); color: #fff; font-size: 17px; font-weight: 500; }
+  .tkey { display: flex; gap: 26px; margin-top: 18px; font-size: 20px; color: var(--ink-2); }
+  .tkey span { display: flex; align-items: center; gap: 8px; }
+  .tkey i { width: 22px; height: 22px; border-radius: 6px; border: 4px solid; display: inline-block; }
+
+  /* מפה */
+  .mapgrid { display: grid; grid-template-columns: 900px 1fr; gap: 50px; flex: 1; align-items: center; margin-top: 10px; }
+  .mapcv { width: 900px; height: 600px; border-radius: 24px; box-shadow: 0 30px 70px rgba(0,0,0,.35); display: block; }
+  .side h2 { font-size: 58px; }
+  .side .lead { font-size: 25px; }
+  .lv { display: grid; gap: 14px; margin-top: 26px; }
+  .lv div { display: grid; grid-template-columns: 30px 1fr auto; gap: 14px; align-items: center; font-size: 26px; }
+  .lv i { width: 30px; height: 30px; border-radius: 8px; }
+  .lv b { font-family: var(--f-display); font-weight: 400; font-size: 32px; }
+  .rules { display: grid; gap: 14px; margin-top: 24px; }
+  .rules div { display: flex; gap: 14px; align-items: center; font-size: 23px; background: rgba(255,255,255,.07); border-radius: 16px; padding: 12px 18px; }
+  .rules svg { width: 32px; height: 32px; flex: none; color: var(--gold); }
+  .dark .rules div { color: #e6edf3; }
+
+  /* מחשבון */
+  .alt { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; margin-top: 30px; flex: 1; }
+  .altc { background: #fff; border-radius: 26px; padding: 30px; box-shadow: var(--shadow); display: grid; grid-template-columns: 280px 1fr; gap: 30px; align-items: center; }
+  .altc canvas { width: 280px; height: 280px; border-radius: 18px; image-rendering: pixelated; }
+  .altc h3 { font-size: 46px; margin-bottom: 14px; }
+  .altc .row { display: flex; justify-content: space-between; font-size: 23px; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .altc .row b { font-weight: 800; }
+  .altc .v { margin-top: 16px; padding: 12px 18px; border-radius: 14px; font-size: 23px; font-weight: 700; }
+  .altc.good { outline: 5px solid var(--green); }
+  .good .v { background: #e6f5ea; color: #1f5b33; } .bad .v { background: #fde6ec; color: #a8143a; }
+
+  /* השוואה */
+  .cmp { width: 100%; border-collapse: collapse; font-size: 25px; margin-top: 24px; }
+  .cmp th, .cmp td { padding: 15px 22px; text-align: right; border-bottom: 2px solid var(--paper-2); }
+  .cmp thead th { font-family: var(--f-display); font-weight: 400; font-size: 30px; }
+  .cmp tbody th { color: var(--ink-2); width: 26%; }
+  .cmp td { color: var(--muted); }
+  .cmp .us { background: #eef7f0; color: #1f5b33; font-weight: 700; }
+  .cmp thead .us { background: var(--green); color: #fff; }
+
+  /* עתיד */
+  .fut .card2 { background: rgba(255,255,255,.06); box-shadow: none; border: 1px solid rgba(255,255,255,.1); }
+  .fut .card2 h3 { color: #fff; } .fut .card2 p { color: #b9c7d4; }
+  .fut .ic { background: rgba(240,169,42,.14); color: var(--gold); }
+
+  /* סיום */
+  .s-end { justify-content: center; align-items: center; text-align: center; }
+  .s-end img.lg { height: 190px; background: #fff; border-radius: 26px; padding: 14px 22px; margin-bottom: 40px; }
+  .s-end h2 { font-size: 120px; margin: 0; }
+  .s-end .lead { margin: 10px auto 0; }
+  .s-end .team { display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
+  .s-end .team li { list-style: none; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.15); border-radius: 99px; padding: 10px 26px; font-size: 24px; }
+  .s-end .team { padding: 0; }
+  .s-end .demo { margin-top: 44px; font-size: 26px; }
+
+  /* פקדים */
+  .ui { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: rgba(8,19,31,.85); border: 1px solid rgba(255,255,255,.12); color: #c7d4df; padding: 6px 10px; border-radius: 99px; font-size: 14px; z-index: 10; opacity: 0; transition: opacity .3s; }
+  body:hover .ui, .ui:focus-within { opacity: 1; }
+  .ui button, .ui a { background: none; border: 0; color: inherit; cursor: pointer; font: inherit; padding: 6px 10px; border-radius: 99px; text-decoration: none; }
+  .ui button:hover, .ui a:hover { background: rgba(255,255,255,.12); color: #fff; }
+  .bar { position: fixed; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--crimson)); z-index: 10; transition: width .4s; }
+  .notesPane { position: fixed; bottom: 70px; right: 50%; transform: translateX(50%); width: min(1100px, 92vw); background: #fffdf6; color: var(--ink); border-radius: 18px; padding: 18px 24px; font-size: 19px; line-height: 1.6; box-shadow: 0 20px 60px rgba(0,0,0,.5); z-index: 11; display: none; max-height: 40vh; overflow: auto; }
+  .notesPane.show { display: block; }
+  .notesPane b { color: var(--crimson); }
+
+  @media print { *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; } svg, .dr svg, .mapcv, canvas { filter: none !important; }
+    @page { size: 1600px 900px; margin: 0; }
+    html, body { overflow: visible; height: auto; background: none; }
+    .stage { position: static; display: block; }
+    .deck { transform: none !important; width: 1600px; height: auto; }
+    .slide { position: relative; opacity: 1; visibility: visible; width: 1600px; height: 900px; break-after: page; border-radius: 0; }
+    .anim { opacity: 1; transform: none; }
+    .ui, .bar, .notesPane { display: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.6a11 11 0 0 1 14 0M8.5 16.1a6 6 0 0 1 7 0M12 20h.01M1.4 9a16 16 0 0 1 21.2 0"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></symbol>
+  <symbol id="i-nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="14" r="3"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><path d="M7 15h10"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V3.5a2.5 2.5 0 0 0-5 0v11.3a4.5 4.5 0 1 0 5 0z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-road" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 22L9 2M20 22L15 2M12 4v3M12 11v3M12 18v3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v11H3z"/><path d="M9 21v-6h6v6"/></symbol>
+  <symbol id="i-ruler" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12h20M2 12l4-4M2 12l4 4M22 12l-4-4M22 12l-4 4"/></symbol>
+  <symbol id="i-tree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-6"/><path d="M12 2a6 6 0 0 0-6 6 5 5 0 0 0 1 8h10a5 5 0 0 0 1-8 6 6 0 0 0-6-6z"/></symbol>
+  <symbol id="i-owl" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21c-5 0-8-3.4-8-8.2C4 7.6 7.2 3 12 3s8 4.6 8 9.8C20 17.6 17 21 12 21z"/><path fill="#fff" d="M12 19.2c-3.3-2.3-5.9-5-5.9-8.2 0-2.4 2-3.9 3.6-3.4.9.3 1.7 1 2.3 1.9.6-.9 1.4-1.6 2.3-1.9 1.6-.5 3.6 1 3.6 3.4 0 3.2-2.6 5.9-5.9 8.2z"/><circle cx="9.6" cy="11.4" r="1.4" fill="currentColor"/><circle cx="14.4" cy="11.4" r="1.4" fill="currentColor"/><path d="M12 13.2l-.9 1.6h1.8z" fill="#c98a12"/></symbol>
+  <symbol id="i-kestrel" viewBox="0 0 24 24"><path fill="currentColor" d="M12 6.5c-1 0-1.6.8-1.8 1.6C8 7.4 4.6 6.8 1.5 8.5c3 .6 5.6 2 7.6 3.6l1.5 1.1-1 6.8h4.8l-1-6.8 1.5-1.1c2-1.6 4.6-3 7.6-3.6-3.1-1.7-6.5-1.1-8.7-.4-.2-.8-.8-1.6-1.8-1.6z"/></symbol>
+</defs></svg>
+
+<div class="bar" id="bar"></div>
+<div class="stage"><div class="deck" id="deck">
+
+<!-- 1 כותרת -->
+<section class="slide s-title dark">
+  <div class="sky"></div><div class="moon"></div>
+  <svg class="hills" viewBox="0 0 1600 260" preserveAspectRatio="none"><path d="M0,150 C140,110 260,90 400,118 C540,146 620,70 780,78 C940,86 1000,140 1140,124 C1280,108 1400,60 1600,96 L1600,260 L0,260 Z" fill="#132a24"/><path d="M0,190 C180,160 340,170 520,180 C720,192 860,150 1060,160 C1260,170 1420,186 1600,170 L1600,260 L0,260 Z" fill="#0f231d"/></svg>
+  <div class="tin">
+    <div>
+      <div class="chip anim"><img src="assets/logo-transparent.png" alt=""><span data-cfg="school"></span></div>
+      <h1 class="anim d1" data-cfg="name">עין התנשמת</h1>
+      <div class="tag anim d2">רחפן חכם שמוצא מכרסמים,<br>כדי שהתנשמות והבזים ימצאו בית</div>
+      <div class="who anim d3"><b>מגישים:</b> <span data-cfg="students"></span><br><b>מנחה:</b> <span data-cfg="teacher"></span> · <span data-cfg="grade"></span> · <span data-cfg="year"></span></div>
+    </div>
+    <div class="dr anim d2" id="titleDrone"></div>
+  </div>
+  <aside class="notes">שלום, אנחנו תלמידי <b>כיתה ט' מחט"ב אלזהראא בנצרת</b>. הפרויקט שלנו נקרא <b>"עין התנשמת"</b>: רחפן חכם שמחפש סימנים של מכרסמים בשדות, ועוזר להחליט איפה להציב תיבות קינון לתנשמות ולבזים, כדי להדביר מכרסמים בדרך טבעית ובלי רעלים.</aside>
+</section>
+
+<!-- 2 הבעיה -->
+<section class="slide">
+  <div class="kicker anim">הבעיה</div>
+  <h2 class="t anim">מכרסמים בשדה: נזק גדול</h2>
+  <p class="lead anim">נברני שדה ומכרסמים אחרים חופרים מחילות ואוכלים את היבול. חקלאים צריכים פתרון.</p>
+  <div class="cards c3">
+    <div class="card2 anim d1"><div class="ic" style="background:#fdf3dc;color:var(--gold)"><svg><use href="#i-sprout"/></svg></div><h3>נזק ליבולים</h3><p>אוכלים זרעים, שורשים וצמחים צעירים. בשנות "התפרצות" הנזק עצום.</p></div>
+    <div class="card2 anim d2"><div class="ic" style="background:#fde6ec;color:var(--crimson)"><svg><use href="#i-flask"/></svg></div><h3>הפתרון הנפוץ: רעל</h3><p>מפזרים רעל עכברים בשדות, אבל הרעל לא נשאר רק אצל העכבר.</p></div>
+    <div class="card2 anim d3"><div class="ic" style="background:#e8e9f7;color:var(--owl)"><svg><use href="#i-clock"/></svg></div><h3>חיפוש איטי</h3><p>כדי למצוא מחילות צריך ללכת ברגל בין השורות, ולוקח ימים.</p></div>
+  </div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">מכרסמים כמו <b>נברן השדה</b> גורמים נזק גדול לחקלאות. הפתרון הנפוץ הוא רעל, וגם קשה לדעת איפה בדיוק המכרסמים נמצאים: צריך ללכת ברגל ולחפש מחילות, וזה לוקח הרבה זמן.</aside>
+</section>
+
+<!-- 3 הרעלה משנית -->
+<section class="slide">
+  <div class="kicker anim">למה רעל זה רע?</div>
+  <h2 class="t anim">הרעל לא עוצר אצל העכבר</h2>
+  <p class="lead anim">זו <b>הרעלה משנית</b>: מי שאוכל מכרסם מורעל, מורעל בעצמו. והנפגעים הם דווקא הטורפים שעוזרים לנו.</p>
+  <div class="chain">
+    <div class="node anim d1"><div class="o">🧪</div><b>רעל בשדה</b><span>פיתיונות רעל</span></div>
+    <div class="arr anim d2">←</div>
+    <div class="node anim d2"><div class="o">🐭</div><b>מכרסם</b><span>אוכל ונחלש</span></div>
+    <div class="arr anim d3">←</div>
+    <div class="node bad anim d3"><div class="o">🦉</div><b>טורף</b><span>אוכל מכרסם מורעל</span></div>
+    <div class="arr anim d4">←</div>
+    <div class="victims anim d4">
+      <div>🦉 עופות דורסים</div><div>🐈 חתולים</div><div>🐕 כלבים</div><div>🦊 חיות בר</div>
+    </div>
+  </div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">כשמפזרים רעל, המכרסם אוכל אותו ונחלש. תנשמת, חתול או כלב שאוכלים את המכרסם המורעל <b>מורעלים בעצמם</b>. ככה הרעל הורג דווקא את מי שעוזר לנו להילחם במכרסמים.</aside>
+</section>
+
+<!-- 4 משמרות -->
+<section class="slide s-shift">
+  <div class="shift-top anim"><span>הפתרון הטבעי: שני שומרים לשדה</span></div>
+  <div class="half n">
+    <svg class="big anim d1" style="color:#f3e6c4"><use href="#i-owl"/></svg>
+    <small class="anim d1">🌙 משמרת לילה</small>
+    <h3 class="anim d2">התנשמת</h3>
+    <ul class="anim d3"><li>צדה בחושך בעזרת שמיעה מדויקת</li><li>משפחה אוכלת <b><span class="ltr">2,000–6,000</span></b> מכרסמים בשנה (הערכה)</li><li>מקננת בחללים, ולכן תיבת קינון מתאימה לה</li></ul>
+  </div>
+  <div class="half d">
+    <svg class="big anim d2" style="color:var(--kestrel)"><use href="#i-kestrel"/></svg>
+    <small class="anim d2">☀️ משמרת יום</small>
+    <h3 class="anim d3">הבז המצוי</h3>
+    <ul class="anim d4"><li>צד ביום ו<b>מרחף במקום</b> מעל השדה</li><li>ניזון ממכרסמים, חרקים ולטאות</li><li>אוהב עמדות תצפית: עצים ועמודים</li></ul>
+    <div class="fun anim d5">💡 הבז מרחף במקום בדיוק כמו רחפן!</div>
+  </div>
+  <aside class="notes">הטבע כבר נתן לנו פתרון: <b>התנשמת</b> צדה בלילה ו<b>הבז</b> צד ביום, כך שיש שמירה מסביב לשעון. בישראל מציבים תיבות קינון בשדות כבר משנות ה-80. עובדה מעניינת: הבז מרחף במקום ממש כמו רחפן.</aside>
+</section>
+
+<!-- 5 השאלה -->
+<section class="slide s-q dark">
+  <div class="q anim">אבל <em>איפה</em> בדיוק<br>להציב כל תיבה?</div>
+  <p class="ans anim d2">תיבה במקום הלא נכון לא תעזור. <b>עין התנשמת</b> הוא רחפן שסורק את השדה, מוצא איפה המכרסמים, <b>וממליץ</b> איפה להציב את התיבות.</p>
+  <aside class="notes">כאן נכנס הפרויקט שלנו. השאלה החשובה היא <b>איפה</b> להציב כל תיבה. אם התיבה רחוקה מהמכרסמים, היא לא תעזור. בנינו רחפן שמוצא את המכרסמים וממליץ על המיקום הכי טוב.</aside>
+</section>
+
+<!-- 6 הרחפן -->
+<section class="slide s-drone">
+  <div class="kicker anim">הרחפן</div>
+  <h2 class="t anim" style="font-size:56px">רחפן עם 4 מדחפים (Quadcopter) ו-7 חלקים חשובים</h2>
+  <div class="dwrap anim d1" id="slideDrone"></div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">בחרנו רחפן עם <b>ארבעה מדחפים</b> כי הוא יכול לרחף במקום ולצלם בדיוק. (1) <b>מצלמה</b> מצלמת את הקרקע. (2) <b>GPS</b> נותן מיקום לכל תמונה. (3) <b>חיישני מכשולים</b> מונעים התנגשות בעצים ובעמודים. (4) <b>יחידת AI</b> מנתחת את התמונות כבר באוויר. (5) <b>סוללה</b> לכ-30 דקות. (6) <b>תקשורת אלחוטית</b> שולחת נתונים לטאבלט. (7) <b>מנועים ומדחפים</b>.</aside>
+</section>
+
+<!-- 7 שלבים -->
+<section class="slide">
+  <div class="kicker anim">איך זה עובד</div>
+  <h2 class="t anim">חמישה שלבים</h2>
+  <div class="steps">
+    <div class="step anim d1"><span class="n">1</span><div class="o"><svg><use href="#i-wifi"/></svg></div><h3>טיסה</h3><p>מסלול הלוך-חזור אוטומטי מעל כל השדה</p></div>
+    <div class="step anim d2"><span class="n">2</span><div class="o"><svg><use href="#i-camera"/></svg></div><h3>צילום</h3><p>תמונות של הקרקע, כל אחת עם מיקום GPS</p></div>
+    <div class="step anim d3"><span class="n">3</span><div class="o"><svg><use href="#i-chip"/></svg></div><h3>ניתוח AI</h3><p>זיהוי מחילות, שבילים ונזקי אכילה</p></div>
+    <div class="step anim d4"><span class="n">4</span><div class="o"><svg><use href="#i-map"/></svg></div><h3>מפת פעילות</h3><p>אזורים של פעילות גבוהה, בינונית ונמוכה</p></div>
+    <div class="step anim d5"><span class="n">5</span><div class="o"><svg><use href="#i-nest"/></svg></div><h3>המלצה</h3><p>המיקומים הכי טובים לתיבות קינון</p></div>
+  </div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">התהליך כולל <b>חמישה שלבים</b>: הרחפן טס לבד מעל השדה, מצלם את הקרקע, הבינה המלאכותית מנתחת את התמונות, נבנית מפת פעילות, ולבסוף מתקבלת המלצה על מיקומים לתיבות.</aside>
+</section>
+
+<!-- 8 AI -->
+<section class="slide">
+  <div class="kicker anim">בינה מלאכותית</div>
+  <h2 class="t anim">איך המחשב "רואה" מחילה?</h2>
+  <div class="ai2">
+    <div class="learn">
+      <div class="anim d1"><b>1</b><span><h4>אוספים תמונות</h4><p>אלפי תמונות של שדות מהאוויר</p></span></div>
+      <div class="anim d2"><b>2</b><span><h4>מסמנים (תיוג)</h4><p>מסמנים כל מחילה בתמונה: זה "דף התשובות"</p></span></div>
+      <div class="anim d3"><b>3</b><span><h4>המודל מתאמן</h4><p>מנחש, בודק את עצמו ומשתפר שוב ושוב</p></span></div>
+      <div class="anim d4"><b>4</b><span><h4>בשטח</h4><p>אומר מה זה, איפה זה וכמה הוא בטוח</p></span></div>
+    </div>
+    <div class="anim d2">
+      <div class="tiles" id="slideTiles"></div>
+      <div class="tkey"><span><i style="border-color:var(--green)"></i>זיהוי נכון</span><span><i style="border-color:var(--kestrel)"></i>אזעקת שווא (אבן)</span><span><i style="border-color:#9a968f;border-style:dashed"></i>נדחה: מתחת לסף 70%</span></div>
+    </div>
+  </div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">הבינה המלאכותית לומדת מדוגמאות: מראים לה אלפי תמונות שבהן סימנו את המחילות, והיא לומדת לזהות לבד. על כל ממצא היא נותנת <b>אחוז ביטחון</b>. קבענו <b>סף של 70%</b>: מתחתיו הממצא נדחה. לפעמים המודל טועה ומבלבל אבן עם מחילה. זו <b>אזעקת שווא</b>, ולכן הסף חשוב.</aside>
+</section>
+
+<!-- 9 מפת פעילות -->
+<section class="slide dark">
+  <div class="mapgrid">
+    <canvas class="mapcv anim d1" id="heatCv" width="1800" height="1200"></canvas>
+    <div class="side">
+      <div class="kicker anim">שלב 4</div>
+      <h2 class="anim">מפת פעילות המכרסמים</h2>
+      <p class="lead anim">כל ממצא מסומן על המפה לפי ה-GPS. המחשב מחשב איפה יש הכי הרבה סימנים, ו"צובע" את השדה:</p>
+      <div class="lv anim d3" id="lvBox"></div>
+    </div>
+  </div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">אחרי הסריקה כל הממצאים מסומנים על המפה. המחשב מחשב את הצפיפות שלהם ובונה <b>מפת חום</b>: אדום זו פעילות גבוהה, צהוב בינונית וירוק נמוכה. ככה רואים מיד איפה הבעיה.</aside>
+</section>
+
+<!-- 10 תיבות -->
+<section class="slide dark">
+  <div class="mapgrid">
+    <canvas class="mapcv anim d1" id="boxCv" width="1800" height="1200"></canvas>
+    <div class="side">
+      <div class="kicker anim">שלב 5</div>
+      <h2 class="anim">איפה להציב את התיבות?</h2>
+      <p class="lead anim" style="font-size:23px">האלגוריתם בודק כל נקודה בשדה ובוחר את הטובה ביותר:</p>
+      <div class="rules anim d3">
+        <div><svg><use href="#i-map"/></svg>קרוב לאזורים עם הרבה מכרסמים</div>
+        <div><svg><use href="#i-road"/></svg>לפחות 120 מ' מכביש (סכנת דריסה)</div>
+        <div><svg><use href="#i-home"/></svg>לפחות 100 מ' מבתים ומרעש</div>
+        <div><svg><use href="#i-ruler"/></svg>מרחק בין התיבות, כדי שלא יתחרו</div>
+        <div><svg><use href="#i-tree"/></svg>בונוס: שולי שדה ועצים לתצפית</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">האלגוריתם שלנו <b>באמת מחשב</b>: הוא בודק מאות נקודות אפשריות, ומחפש נקודה קרובה להרבה פעילות אבל <b>רחוקה מכבישים ומבתים</b>. אחרי שהוא בוחר תיבה, הוא "מוחק" את הפעילות שהיא כבר מכסה ומחפש את המקום הבא. העיגולים מראים את אזור הציד של כל תיבה.</aside>
+</section>
+
+<!-- 11 גובה -->
+<section class="slide">
+  <div class="kicker anim">חישוב</div>
+  <h2 class="t anim">באיזה גובה לטוס?</h2>
+  <p class="lead anim">פתח מחילה הוא בקוטר של כ-4 ס"מ. ככל שטסים גבוה יותר מכסים יותר שטח, אבל המחילה נעשית קטנה ומטושטשת.</p>
+  <div class="alt">
+    <div class="altc good anim d1"><canvas id="px20" width="280" height="280"></canvas><div><h3>20 מטר ✓</h3><div class="row"><span>כל פיקסל</span><b>0.55 ס"מ</b></div><div class="row"><span>המחילה ברוחב</span><b>~7 פיקסלים</b></div><div class="row"><span>שטח בטיסה</span><b>~180 דונם</b></div><div class="v">המחילה ברורה. זה הגובה שבחרנו!</div></div></div>
+    <div class="altc bad anim d2"><canvas id="px70" width="280" height="280"></canvas><div><h3>70 מטר ✗</h3><div class="row"><span>כל פיקסל</span><b>1.92 ס"מ</b></div><div class="row"><span>המחילה ברוחב</span><b>~2 פיקסלים</b></div><div class="row"><span>שטח בטיסה</span><b>~630 דונם</b></div><div class="v">הרבה שטח, אבל המחילה כמעט לא נראית</div></div></div>
+  </div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">חישבנו באיזה גובה לטוס. בגובה <b>20 מטר</b> כל פיקסל מכסה חצי סנטימטר, והמחילה נראית ברוחב של כ-7 פיקסלים, כך שהבינה המלאכותית יכולה לזהות אותה. בגובה 70 מטר מכסים יותר שטח, אבל המחילה היא רק 2 פיקסלים, כמעט בלתי נראית.</aside>
+</section>
+
+<!-- 12 השוואה -->
+<section class="slide">
+  <div class="kicker anim">השפעה</div>
+  <h2 class="t anim">למה זה עדיף?</h2>
+  <table class="cmp anim d1">
+    <thead><tr><th></th><th>סקר ידני ברגל</th><th class="us">עין התנשמת</th></tr></thead>
+    <tbody>
+      <tr><th>זמן לסקר 100 דונם</th><td>יום עבודה ויותר</td><td class="us">כ-15 דקות טיסה</td></tr>
+      <tr><th>כיסוי</th><td>דגימות בודדות</td><td class="us">כל השדה</td></tr>
+      <tr><th>מיקום</th><td>הערכה בעין</td><td class="us">GPS לכל ממצא</td></tr>
+      <tr><th>פגיעה ביבול</th><td>הליכה בין השורות</td><td class="us">אין, הכול מהאוויר</td></tr>
+      <tr><th>החלטה על תיבות</th><td>לפי תחושה</td><td class="us">לפי נתונים ואלגוריתם</td></tr>
+    </tbody>
+  </table>
+  <div class="cards c4" style="margin-top:34px;margin-bottom:60px">
+    <div class="card2 anim d2" style="padding:22px"><h3 style="font-size:28px;color:var(--green)">לסביבה</h3><p style="font-size:20px">פחות רעלים בטבע</p></div>
+    <div class="card2 anim d3" style="padding:22px"><h3 style="font-size:28px;color:var(--gold)">לחקלאים</h3><p style="font-size:20px">פחות נזק ופחות הוצאות</p></div>
+    <div class="card2 anim d4" style="padding:22px"><h3 style="font-size:28px;color:var(--owl)">לעופות</h3><p style="font-size:20px">בית במקום עם הרבה מזון</p></div>
+    <div class="card2 anim d5" style="padding:22px"><h3 style="font-size:28px;color:var(--crimson)">למדע</h3><p style="font-size:20px">נתונים מדויקים לחוקרים</p></div>
+  </div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">בהשוואה לסקר ידני, הרחפן <b>מהיר</b> הרבה יותר, מכסה את <b>כל השדה</b>, נותן <b>מיקום מדויק</b> ולא פוגע ביבול. כולם מרוויחים: הסביבה, החקלאים, העופות והחוקרים. (המספרים בטבלה הם הערכות.)</aside>
+</section>
+
+<!-- 13 עתיד -->
+<section class="slide dark fut">
+  <div class="kicker anim">הצעד הבא</div>
+  <h2 class="t anim">לאן אפשר להמשיך?</h2>
+  <div class="cards c4">
+    <div class="card2 anim d1"><div class="ic"><svg><use href="#i-thermo"/></svg></div><h3>מצלמה תרמית</h3><p>סריקות לילה: מכרסמים חמים ונראים היטב בתמונה תרמית.</p></div>
+    <div class="card2 anim d2"><div class="ic"><svg><use href="#i-nest"/></svg></div><h3>מעקב אחר תיבות</h3><p>לבדוק אילו תיבות מאוכלסות ולעדכן את ההמלצות.</p></div>
+    <div class="card2 anim d3"><div class="ic"><svg><use href="#i-chip"/></svg></div><h3>מודל מקומי</h3><p>לאמן את המודל על תמונות אמיתיות מעמק יזרעאל.</p></div>
+    <div class="card2 anim d4"><div class="ic"><svg><use href="#i-users"/></svg></div><h3>אפליקציה לחקלאים</h3><p>המפה וההמלצות ישר לטלפון של החקלאי.</p></div>
+  </div>
+  <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
+  <aside class="notes">בעתיד אפשר להוסיף <b>מצלמה תרמית</b> לסריקות לילה, לעקוב אחרי התיבות, לאמן את המודל על תמונות אמיתיות מהאזור שלנו, ולבנות אפליקציה לחקלאים.</aside>
+</section>
+
+<!-- 14 סיום -->
+<section class="slide s-end dark">
+  <img class="lg anim" src="assets/logo.png" alt="לוגו בית הספר">
+  <h2 class="anim d1">תודה רבה!</h2>
+  <p class="lead anim d2"><span data-cfg="name"></span>: <span data-cfg="tagline"></span></p>
+  <ul class="team anim d3" data-cfg-list="students"></ul>
+  <div class="demo anim d4"><a class="btn btn-gold" href="index.html#mission" style="font-size:24px">▶ להדגמה חיה של הסימולציה</a></div>
+  <aside class="notes">תודה רבה! עכשיו נשמח להראות לכם <b>הדגמה חיה</b> של הרחפן בסימולציה, ולענות על שאלות.</aside>
+</section>
+
+</div></div>
+
+<div class="notesPane" id="notesPane"></div>
+<div class="ui" id="ui">
+  <button id="prev" title="הקודם (→)">→</button>
+  <span class="pgn" id="count"></span>
+  <button id="next" title="הבא (←)">←</button>
+  <button id="nb" title="הערות לדובר (N)">הערות</button>
+  <button id="fs" title="מסך מלא (F)">מסך מלא</button>
+  <a href="index.html" title="לאתר">לאתר</a>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/drone.js"></script>
+<script src="assets/js/field-sim.js"></script>
+<script>
+(function () {
+  const FS = FieldSim;
+  const slides = [...document.querySelectorAll(".slide")];
+  const deck = document.getElementById("deck");
+  let cur = 0;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1600, innerHeight / 900);
+    deck.style.transform = `scale(${s})`;
+  }
+  addEventListener("resize", fit); fit();
+
+  function go(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, k) => s.classList.toggle("on", k === cur));
+    document.getElementById("count").textContent = `${cur + 1} / ${slides.length}`;
+    document.getElementById("bar").style.width = ((cur + 1) / slides.length) * 100 + "%";
+    const n = slides[cur].querySelector(".notes");
+    document.getElementById("notesPane").innerHTML = `<b>שקופית ${cur + 1}:</b> ` + (n ? n.innerHTML : "");
+    history.replaceState(null, "", "#" + (cur + 1));
+  }
+  slides.forEach((s, k) => { const p = s.querySelector(".foot .pgn"); if (p) p.textContent = `${k + 1} / ${slides.length}`; });
+
+  addEventListener("keydown", e => {
+    if (["ArrowLeft", "PageDown", " ", "Enter"].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (["ArrowRight", "PageUp", "Backspace"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(slides.length - 1);
+    else if (e.key.toLowerCase() === "n" || e.key === "מ") toggleNotes();
+    else if (e.key.toLowerCase() === "f" || e.key === "כ") toggleFs();
+  });
+  document.getElementById("prev").onclick = () => go(cur - 1);
+  document.getElementById("next").onclick = () => go(cur + 1);
+  document.getElementById("nb").onclick = toggleNotes;
+  document.getElementById("fs").onclick = toggleFs;
+  function toggleNotes() { document.getElementById("notesPane").classList.toggle("show"); }
+  function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+  document.querySelector(".stage").addEventListener("click", e => {
+    if (e.target.closest("a,button")) return;
+    go(e.clientX < innerWidth / 2 ? cur + 1 : cur - 1);
+  });
+
+  /* ---- תוכן שנבנה מהמנוע ---- */
+  document.getElementById("titleDrone").innerHTML = DroneArt.svg({ prefix: "t", labels: false, viewBox: "130 140 740 460" });
+  document.getElementById("slideDrone").innerHTML = DroneArt.svg({ prefix: "s", cone: false });
+
+  const R = FS.runInstant(11, 0.7);
+  const worldCv = FS.renderWorld(R.world, 1.5);
+  function mapCanvas(id, withBoxes) {
+    const cv = document.getElementById(id), g = cv.getContext("2d");
+    const sx = cv.width / FS.W, sy = cv.height / FS.H;
+    g.drawImage(worldCv, 0, 0, cv.width, cv.height);
+    if (withBoxes) { g.save(); g.globalAlpha = 0.6; FS.drawZones(g, R.world, R.rec.opts, sx, sy); g.restore(); }
+    FS.drawHeat(g, R.heat, sx, sy, withBoxes ? 0.7 : 1);
+    if (withBoxes) {
+      FS.drawBoxes(g, R.rec, sx, sy, 1, 40);
+    } else {
+      R.world.signs.forEach(s => {
+        if (s.conf < 0.7) return;
+        g.fillStyle = s.type === "stone" ? FS.SIGN.burrow.color : FS.SIGN[s.type].color;
+        g.strokeStyle = "#fff"; g.lineWidth = 2;
+        g.beginPath(); g.arc(s.x * sx, s.y * sy, 5, 0, 7); g.fill(); g.stroke();
+      });
+    }
+  }
+  const draw = () => {
+    mapCanvas("heatCv", false); mapCanvas("boxCv", true);
+    const L = R.heat.levels;
+    document.getElementById("lvBox").innerHTML =
+      `<div><i style="background:#d6204f"></i><span>פעילות גבוהה</span><b>${L.high} דונם</b></div>` +
+      `<div><i style="background:#f2c432"></i><span>פעילות בינונית</span><b>${L.med} דונם</b></div>` +
+      `<div><i style="background:#3fae5a"></i><span>פעילות נמוכה</span><b>${L.low} דונם</b></div>`;
+  };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(draw);
+
+  // דוגמאות AI
+  const trues = R.world.signs.filter(s => s.type === "burrow" && s.y > 90).sort((a, b) => b.conf - a.conf);
+  const stones = R.world.signs.filter(s => s.type === "stone" && s.y > 90).sort((a, b) => b.conf - a.conf);
+  const dmg = R.world.signs.filter(s => s.type === "damage" && s.conf > 0.8 && s.y > 90);
+  const trl = R.world.signs.filter(s => s.type === "trail" && s.conf > 0.8 && s.y > 90);
+  const lowTrue = trues.filter(s => s.conf < 0.68);
+  const ex = [trues[0], dmg[0], trues[5], trl[0], stones[0], lowTrue[lowTrue.length - 1]].filter(Boolean);
+  document.getElementById("slideTiles").innerHTML = "";
+  ex.forEach(s => {
+    const span = s.type === "trail" ? 34 : 22;
+    const cv = FS.renderWorld(R.world, 1, { x: s.x - span / 2, y: s.y - span / 2, w: span, h: span, px: 300 });
+    const acc = s.conf >= 0.7, fp = acc && s.type === "stone";
+    const lab = acc ? (s.type === "stone" ? "מחילה" : FS.SIGN[s.type].short) : "נדחה";
+    const d = document.createElement("div");
+    d.className = "tile" + (fp ? " fp" : "") + (!acc ? " rej" : "");
+    d.innerHTML = `<span class="lb">${lab} ${Math.round(s.conf * 100)}%</span><span class="tr">באמת: ${s.type === "stone" ? "אבן" : FS.SIGN[s.type].name}</span>`;
+    d.prepend(cv);
+    document.getElementById("slideTiles").appendChild(d);
+  });
+
+  // פיקסלים
+  function pix(id, alt) {
+    const gsd = (13.2 * alt * 100) / (8.8 * 5472), N = Math.max(3, Math.round(60 / gsd));
+    const src = document.createElement("canvas"); src.width = N; src.height = N;
+    const g = src.getContext("2d"); g.setTransform(N / 60, 0, 0, N / 60, 0, 0);
+    g.fillStyle = "#a9875c"; g.fillRect(0, 0, 60, 60);
+    let seed = 5; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < 420; i++) { g.fillStyle = rnd() < 0.5 ? "rgba(255,240,210,.22)" : "rgba(60,40,20,.2)"; g.fillRect(rnd() * 60, rnd() * 60, 0.6 + rnd() * 1.6, 0.6 + rnd() * 1.6); }
+    g.fillStyle = "#6f5232"; g.beginPath(); g.ellipse(30, 31, 9, 7.5, 0, 0, 7); g.fill();
+    g.fillStyle = "#8c6a41"; g.beginPath(); g.ellipse(29, 29.5, 7, 5.5, 0, 0, 7); g.fill();
+    g.fillStyle = "#1a1009"; g.beginPath(); g.arc(30, 30.5, 2, 0, 7); g.fill();
+    const c = document.getElementById(id).getContext("2d"); c.imageSmoothingEnabled = false; c.drawImage(src, 0, 0, 280, 280);
+  }
+  pix("px20", 20); pix("px70", 70);
+
+  const h = parseInt(location.hash.slice(1), 10);
+  go(isNaN(h) ? 0 : h - 1);
+  if (new URLSearchParams(location.search).has("print")) slides.forEach(s => s.classList.add("on"));
+})();
+</script>
+</body>
+</html>

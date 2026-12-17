@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>עין התנשמת · רחפן חכם לאיתור מכרסמים | חט"ב אלזהראא – נצרת</title>
+<meta name="description" content="רחפן חכם שמאתר סימני מכרסמים בשדות בעזרת בינה מלאכותית, בונה מפת פעילות וממליץ היכן להציב תיבות קינון לתנשמות ולבזים.">
+<link rel="icon" href="assets/logo-transparent.png">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<!-- ===== אייקונים ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></symbol>
+    <symbol id="i-skip" viewBox="0 0 24 24" fill="currentColor"><path d="M11 19l-9-7 9-7zM22 19l-9-7 9-7z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4-7 4z"/><path d="M8 2v16M16 6v16"/></symbol>
+    <symbol id="i-nest" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><circle cx="12" cy="14" r="3"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10z"/><path d="M2 21c0-3 1.9-5.4 5.1-6"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a2 2 0 0 0 2 3h12a2 2 0 0 0 2-3l-6-10V3"/><path d="M7 15h10"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+    <symbol id="i-slides" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-poster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5v15z"/><path d="M6.5 17A2.5 2.5 0 0 0 4 19.5 2.5 2.5 0 0 0 6.5 22H20v-5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l10 5-10 5L2 7z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+    <symbol id="i-sprout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10c0-4 3-7 7-7 0 4-3 7-7 7zM12 14c0-3-2.5-5.5-6-5.5 0 3 2.5 5.5 6 5.5z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.3-4.3"/></symbol>
+    <symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V3.5a2.5 2.5 0 0 0-5 0v11.3a4.5 4.5 0 1 0 5 0z"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 20V10M12 20V4M6 20v-6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.6a11 11 0 0 1 14 0M8.5 16.1a6 6 0 0 1 7 0M12 20h.01M1.4 9a16 16 0 0 1 21.2 0"/></symbol>
+    <symbol id="i-tour" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></symbol>
+    <symbol id="i-owl" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21c-5 0-8-3.4-8-8.2C4 7.6 7.2 3 12 3s8 4.6 8 9.8C20 17.6 17 21 12 21z"/><path fill="#fff" d="M12 19.2c-3.3-2.3-5.9-5-5.9-8.2 0-2.4 2-3.9 3.6-3.4.9.3 1.7 1 2.3 1.9.6-.9 1.4-1.6 2.3-1.9 1.6-.5 3.6 1 3.6 3.4 0 3.2-2.6 5.9-5.9 8.2z"/><circle cx="9.6" cy="11.4" r="1.4" fill="currentColor"/><circle cx="14.4" cy="11.4" r="1.4" fill="currentColor"/><path d="M12 13.2l-.9 1.6h1.8z" fill="#c98a12"/></symbol>
+    <symbol id="i-kestrel" viewBox="0 0 24 24"><path fill="currentColor" d="M12 6.5c-1 0-1.6.8-1.8 1.6C8 7.4 4.6 6.8 1.5 8.5c3 .6 5.6 2 7.6 3.6l1.5 1.1-1 6.8h4.8l-1-6.8 1.5-1.1c2-1.6 4.6-3 7.6-3.6-3.1-1.7-6.5-1.1-8.7-.4-.2-.8-.8-1.6-1.8-1.6z"/></symbol>
+  </defs>
+</svg>
+
+<!-- ===== ניווט ===== -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav-brand">
+    <img src="assets/logo-transparent.png" alt="לוגו חט&quot;ב אלזהראא – נצרת">
+    <span><b data-cfg="name">עין התנשמת</b><small data-cfg="schoolShort"></small></span>
+  </a>
+  <nav class="nav-links" aria-label="ניווט ראשי">
+    <a href="#problem">הבעיה</a>
+    <a href="#drone">הרחפן</a>
+    <a href="#how">איך זה עובד</a>
+    <a href="#mission" class="hot">סימולציה חיה</a>
+    <a href="#ai">איך ה-AI רואה</a>
+    <a href="#calc">מחשבון טיסה</a>
+    <a href="#impact">השפעה</a>
+  </nav>
+  <div class="nav-docs">
+    <a class="btn btn-sm btn-line" href="slides.html" title="מצגת"><svg><use href="#i-slides"/></svg><span>מצגת</span></a>
+    <a class="btn btn-sm btn-line" href="poster.html" title="פוסטר"><svg><use href="#i-poster"/></svg><span>פוסטר</span></a>
+    <a class="btn btn-sm btn-line" href="guide.html" title="מדריך לתלמידים"><svg><use href="#i-book"/></svg><span>מדריך</span></a>
+  </div>
+</header>
+
+<!-- ===== פתיחה ===== -->
+<section class="hero" id="top">
+  <div class="sky">
+    <div class="stars"></div>
+    <div class="moon"></div>
+    <svg class="hills" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,150 C120,110 220,90 340,118 C460,146 540,70 680,78 C820,86 880,140 1010,124 C1140,108 1240,60 1440,96 L1440,220 L0,220 Z" fill="#132a24"/>
+      <path d="M0,180 C160,150 300,160 460,170 C640,182 760,140 940,150 C1120,160 1260,176 1440,160 L1440,220 L0,220 Z" fill="#0f231d"/>
+      <g fill="#f8d77a" opacity=".85">
+        <circle cx="620" cy="96" r="1.6"/><circle cx="640" cy="92" r="1.4"/><circle cx="655" cy="99" r="1.8"/><circle cx="676" cy="90" r="1.3"/><circle cx="700" cy="95" r="1.6"/>
+        <circle cx="720" cy="88" r="1.2"/><circle cx="745" cy="94" r="1.5"/><circle cx="665" cy="86" r="1.1"/><circle cx="690" cy="84" r="1.3"/>
+      </g>
+    </svg>
+    <svg class="owl-fly" viewBox="0 0 100 50" aria-hidden="true"><g class="wings"><path d="M50,24 C40,14 24,10 2,17 C17,21 28,27 40,31 L46,41 C48,45 52,45 54,41 L60,31 C72,27 83,21 98,17 C76,10 60,14 50,24 Z" fill="#e9e2d0"/></g><circle cx="50" cy="23" r="6" fill="#f3eddf"/></svg>
+    <div class="field3d" aria-hidden="true"><div class="rows"></div></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="school-chip"><img src="assets/logo-transparent.png" alt=""><span><span data-cfg="school"></span> · <span data-cfg="grade"></span></span></div>
+      <h1><span class="h1-a" data-cfg="name">עין התנשמת</span>
+        <span class="h1-b">רחפן חכם שמוצא מכרסמים,<br>כדי שהתנשמות והבזים ימצאו בית</span></h1>
+      <p class="lead">הרחפן שלנו סורק שדות חקלאיים, מזהה בעזרת <b>בינה מלאכותית</b> סימנים לנוכחות מכרסמים (פתחי מחילות, שבילים ונזקי אכילה), בונה <b>מפת פעילות</b> וממליץ היכן להציב <b>תיבות קינון</b> לעופות הדורסים שיטפלו במכרסמים בדרך טבעית, <b>בלי רעלים</b>.</p>
+      <div class="hero-cta">
+        <a href="#mission" class="btn btn-primary"><svg><use href="#i-play"/></svg>הפעילו את הסימולציה</a>
+        <a href="#drone" class="btn btn-ghost">הכירו את הרחפן</a>
+      </div>
+    </div>
+    <div class="hero-drone" id="heroDrone"></div>
+  </div>
+
+  <div class="hero-stats">
+    <div><b class="num ltr">2,000–6,000</b><span>מכרסמים בשנה נאכלים בידי משפחת תנשמות אחת (הערכה)</span></div>
+    <div><b class="num">0</b><span>רעלים בשדה, הדברה טבעית בעזרת עופות דורסים</span></div>
+    <div><b class="num ltr">~180</b><span>דונם נסרקים בטיסה אחת של כ-30 דקות</span></div>
+    <div><b class="num ltr">24/7</b><span>תנשמת בלילה, בז ביום: משמרת מלאה בשדה</span></div>
+  </div>
+</section>
+
+<!-- ===== הבעיה ===== -->
+<section class="sec" id="problem">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">הבעיה</span>
+      <h2>מכרסמים בשדה: נזק גדול ופתרון מסוכן</h2>
+      <p class="sub">נברני שדה ומכרסמים אחרים חופרים מחילות ואוכלים יבולים. הפתרון הנפוץ הוא רעל, אבל הרעל לא עוצר אצל המכרסמים.</p>
+    </div>
+    <div class="grid3">
+      <article class="pcard">
+        <div class="picon" style="--c:var(--gold)"><svg><use href="#i-sprout"/></svg></div>
+        <h3>נזק לחקלאות</h3>
+        <p>מכרסמים אוכלים זרעים, שורשים וצמחים צעירים. בשנים של "התפרצות" הם יכולים להשמיד חלקים גדולים משדות אספסת, חיטה וירקות.</p>
+      </article>
+      <article class="pcard">
+        <div class="picon" style="--c:var(--crimson)"><svg><use href="#i-flask"/></svg></div>
+        <h3>רעל = סכנה לכולם</h3>
+        <p>רעל עכברים פוגע גם בעופות דורסים, בחתולים, בכלבים ובחיות בר שאוכלים מכרסם מורעל. זו <b>הרעלה משנית</b>, והיא הורגת דווקא את הטורפים שעוזרים לנו.</p>
+      </article>
+      <article class="pcard">
+        <div class="picon" style="--c:var(--owl)"><svg><use href="#i-clock"/></svg></div>
+        <h3>חיפוש ידני איטי</h3>
+        <p>כדי לדעת איפה המכרסמים, צריך ללכת ברגל בין השורות ולחפש מחילות. בשדה גדול זה לוקח ימים, ובדרך דורכים על היבול.</p>
+      </article>
+    </div>
+
+    <div class="shift">
+      <div class="shift-head">
+        <span class="eyebrow">הפתרון הטבעי</span>
+        <h2>שני "שומרים" לשדה: משמרת לילה ומשמרת יום</h2>
+        <p class="sub">בישראל פועל מאז שנות ה-80 מיזם להצבת תיבות קינון לתנשמות ולבזים בשדות, כחלופה לרעלים. אבל <b>איפה בדיוק</b> כדאי להציב כל תיבה? כאן הרחפן שלנו נכנס לתמונה.</p>
+      </div>
+      <div class="shift-cards">
+        <article class="bird night">
+          <div class="bird-top"><svg class="bird-ico"><use href="#i-owl"/></svg><div><small><svg><use href="#i-moon"/></svg> משמרת לילה</small><h3>התנשמת</h3></div></div>
+          <ul>
+            <li>צדה בחושך בעזרת <b>שמיעה</b> מדויקת במיוחד</li>
+            <li>משפחה אחת אוכלת <b>אלפי מכרסמים בשנה</b></li>
+            <li>מקננת בחללים, ולכן תיבת קינון היא "בית" מושלם עבורה</li>
+          </ul>
+        </article>
+        <article class="bird day">
+          <div class="bird-top"><svg class="bird-ico"><use href="#i-kestrel"/></svg><div><small><svg><use href="#i-sun"/></svg> משמרת יום</small><h3>הבז המצוי</h3></div></div>
+          <ul>
+            <li>צד ביום ו<b>מרחף במקום</b> מעל השדה כדי לאתר טרף</li>
+            <li>ניזון ממכרסמים, חרקים גדולים ולטאות</li>
+            <li>אוהב עמדות תצפית: עצים, עמודים ושולי שדות</li>
+          </ul>
+          <div class="fun">💡 הבז מרחף במקום בדיוק כמו רחפן. אפשר לומר שהרחפן שלנו "למד" ממנו!</div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== הרחפן ===== -->
+<section class="sec sec-alt" id="drone">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">הרחפן</span>
+      <h2>מה יש לרחפן שלנו?</h2>
+      <p class="sub">רחפן עם ארבעה מדחפים (Quadcopter), שמתאים לצילום אווירי מדויק ויכול לרחף במקום מעל נקודה מסוימת. <b>לחצו על כל חלק</b> כדי להבין מה הוא עושה.</p>
+    </div>
+    <div class="drone-lab">
+      <div class="drone-stage card">
+        <div id="droneDiagram"></div>
+        <button class="btn btn-sm btn-line tour-btn" id="tourBtn"><svg><use href="#i-tour"/></svg><span>סיור אוטומטי</span></button>
+      </div>
+      <aside class="drone-info card" id="partInfo" aria-live="polite">
+        <div class="pi-empty">
+          <svg><use href="#i-search"/></svg>
+          <p>בחרו חלק בשרטוט, או לחצו על <b>סיור אוטומטי</b></p>
+          <div class="pi-chips" id="partChips"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== איך זה עובד ===== -->
+<section class="sec" id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">איך זה עובד</span>
+      <h2>חמישה שלבים: משדה פתוח לתיבה מוצבת</h2>
+    </div>
+    <ol class="steps">
+      <li><div class="st-ico"><svg><use href="#i-wifi"/></svg></div><b class="st-n">1</b><h3>טיסה מעל השדה</h3><p>הרחפן ממריא וטס לבד במסלול הלוך-חזור קבוע, כמו מכסחת דשא, עד שכל השדה מכוסה.</p></li>
+      <li><div class="st-ico"><svg><use href="#i-camera"/></svg></div><b class="st-n">2</b><h3>צילום הקרקע</h3><p>המצלמה מצלמת את הקרקע מלמעלה, וכל תמונה נשמרת עם מיקום GPS מדויק.</p></li>
+      <li><div class="st-ico"><svg><use href="#i-chip"/></svg></div><b class="st-n">3</b><h3>ניתוח בבינה מלאכותית</h3><p>המודל מחפש בכל תמונה פתחי מחילות, שבילי תנועה ונזקי אכילה, ונותן לכל ממצא ציון ביטחון.</p></li>
+      <li><div class="st-ico"><svg><use href="#i-map"/></svg></div><b class="st-n">4</b><h3>מפת פעילות</h3><p>הממצאים הופכים למפת "חום": אזורים של פעילות גבוהה, בינונית ונמוכה של מכרסמים.</p></li>
+      <li><div class="st-ico"><svg><use href="#i-nest"/></svg></div><b class="st-n">5</b><h3>המלצה על תיבות</h3><p>אלגוריתם בוחר מיקומים לתיבות קינון: קרוב לפעילות, רחוק מכבישים ומבתים, ובמרחק מתאים בין התיבות.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== סימולציה ===== -->
+<section class="sec mission-sec" id="mission">
+  <div class="wrap wide">
+    <div class="sec-head light">
+      <span class="eyebrow">סימולציה חיה</span>
+      <h2>מרכז הבקרה: שלחו את הרחפן למשימה</h2>
+      <p class="sub">שדה חקלאי של כ-960 דונם בעמק יזרעאל. לחצו <b>"התחילו משימה"</b> וצפו בכל חמשת השלבים קורים לנגד עיניכם.</p>
+    </div>
+
+    <div class="mc">
+      <aside class="mc-side">
+        <div class="mc-panel">
+          <ol class="tracker" id="tracker">
+            <li data-step="1"><i></i><span>טיסה מעל השדה</span></li>
+            <li data-step="2"><i></i><span>צילום הקרקע</span></li>
+            <li data-step="3"><i></i><span>ניתוח AI</span></li>
+            <li data-step="4"><i></i><span>מפת פעילות</span></li>
+            <li data-step="5"><i></i><span>המלצה על תיבות</span></li>
+          </ol>
+          <div class="mc-actions">
+            <button class="btn btn-primary" id="startBtn"><svg><use href="#i-play"/></svg><span>התחילו משימה</span></button>
+            <button class="btn btn-ghost btn-sm" id="skipBtn" title="דלגו לתוצאות"><svg><use href="#i-skip"/></svg><span>לתוצאות</span></button>
+          </div>
+          <div class="speed" role="group" aria-label="מהירות סימולציה">
+            <span>מהירות:</span>
+            <button data-speed="1">×1</button><button data-speed="3" class="on">×3</button><button data-speed="8">×8</button>
+          </div>
+        </div>
+
+        <div class="mc-panel feed">
+          <div class="feed-head"><span class="rec" id="recDot"></span><b>מצלמת הרחפן + זיהוי AI</b></div>
+          <canvas id="feed" width="480" height="360" aria-label="תמונה מהמצלמה"></canvas>
+          <div class="feed-legend">
+            <span><i style="background:#d6204f"></i>מחילה</span><span><i style="background:#f29a1f"></i>שביל</span><span><i style="background:#8a4fd6"></i>נזק</span><span><i class="dash"></i>נדחה</span>
+          </div>
+        </div>
+
+        <div class="mc-panel log">
+          <div class="feed-head"><b>יומן ממצאים</b><small id="logCount" class="num">0</small></div>
+          <ul id="log"></ul>
+        </div>
+      </aside>
+
+      <div class="mc-main">
+        <div class="map-wrap" id="mapWrap">
+          <canvas id="map" aria-label="מפת השדה"></canvas>
+          <div class="telemetry">
+            <div><small>גובה</small><b class="num" id="tAlt">0 מ'</b></div>
+            <div><small>מהירות</small><b class="num" id="tSpd">0 מ'/ש'</b></div>
+            <div><small>סוללה</small><b class="num" id="tBat">100%</b><i class="batbar"><i id="tBatBar"></i></i></div>
+            <div><small>תמונות</small><b class="num" id="tImg">0</b></div>
+            <div><small>נסרק</small><b class="num" id="tArea">0 ד'</b></div>
+            <div class="gps"><small>GPS</small><b class="num ltr" id="tGps">—</b></div>
+          </div>
+          <div class="toast" id="toast"></div>
+          <div class="map-hint" id="mapHint">לחצו על המפה כדי לראות את התמונה מאותה נקודה</div>
+          <div class="analyze" id="analyze"><div class="spinner"></div><b>הבינה המלאכותית מנתחת את הממצאים…</b><div class="pbar"><i id="pbar"></i></div></div>
+        </div>
+        <div class="map-tools">
+          <div class="layers" role="group" aria-label="שכבות מפה">
+            <svg class="lic"><use href="#i-layers"/></svg>
+            <label><input type="checkbox" data-layer="det" checked><span>ממצאי AI</span></label>
+            <label><input type="checkbox" data-layer="heat" checked><span>מפת פעילות</span></label>
+            <label><input type="checkbox" data-layer="boxes" checked><span>תיבות קינון</span></label>
+            <label><input type="checkbox" data-layer="zones"><span>אזורים אסורים</span></label>
+            <label><input type="checkbox" data-layer="path" checked><span>מסלול טיסה</span></label>
+          </div>
+          <div class="heat-legend"><span>פעילות מכרסמים:</span><i class="hl-low"></i>נמוכה<i class="hl-med"></i>בינונית<i class="hl-high"></i>גבוהה</div>
+        </div>
+        <p class="sim-note">הסימולציה מדגימה את דרך הפעולה: השדה והסימנים בו נוצרים במחשב, ושטח הצילום מוגדל כדי שהסריקה תהיה קצרה. חישוב מפת הפעילות ואלגוריתם בחירת התיבות פועלים באמת על הנתונים שנאספו.</p>
+      </div>
+    </div>
+
+    <!-- תוצאות -->
+    <div class="results" id="results">
+      <div class="res-card">
+        <h3><svg><use href="#i-search"/></svg>מה מצאנו</h3>
+        <div class="finds">
+          <div><b class="num" id="fBurrow">0</b><span>פתחי מחילות</span></div>
+          <div><b class="num" id="fTrail">0</b><span>שבילי תנועה</span></div>
+          <div><b class="num" id="fDamage">0</b><span>נזקי אכילה</span></div>
+          <div class="rej"><b class="num" id="fRej">0</b><span>נדחו (ביטחון נמוך)</span></div>
+        </div>
+        <h4>שטח לפי רמת פעילות</h4>
+        <div class="lvl" id="levels">
+          <div><span>גבוהה</span><i><i class="l-high" id="lvHighBar"></i></i><b class="num" id="lvHigh">0 ד'</b></div>
+          <div><span>בינונית</span><i><i class="l-med" id="lvMedBar"></i></i><b class="num" id="lvMed">0 ד'</b></div>
+          <div><span>נמוכה</span><i><i class="l-low" id="lvLowBar"></i></i><b class="num" id="lvLow">0 ד'</b></div>
+        </div>
+      </div>
+
+      <div class="res-card boxes-card">
+        <h3><svg><use href="#i-nest"/></svg>תיבות קינון מומלצות <span class="cover" id="cover">—</span></h3>
+        <ul class="boxlist" id="boxList"><li class="empty">הריצו משימה כדי לקבל המלצות</li></ul>
+      </div>
+
+      <div class="res-card ctrl-card">
+        <h3><svg><use href="#i-chart"/></svg>שחקו עם האלגוריתם</h3>
+        <label class="rng"><span>תיבות לתנשמות <b class="num" id="vOwls">3</b></span><input type="range" min="0" max="5" value="3" id="rOwls"></label>
+        <label class="rng"><span>תיבות לבזים <b class="num" id="vKes">2</b></span><input type="range" min="0" max="5" value="2" id="rKes"></label>
+        <label class="rng"><span>מרחק מינימלי מכביש <b class="num" id="vRoad">120 מ'</b></span><input type="range" min="40" max="260" step="10" value="120" id="rRoad"></label>
+        <label class="rng"><span>סף ביטחון של ה-AI <b class="num" id="vThr">70%</b></span><input type="range" min="40" max="95" step="5" value="70" id="rThr"></label>
+        <button class="btn btn-line btn-sm" id="newField"><svg><use href="#i-refresh"/></svg>שדה חדש</button>
+        <p class="hint">כל שינוי מחשב מחדש את המפה ואת מיקומי התיבות בזמן אמת.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== איך ה-AI רואה ===== -->
+<section class="sec" id="ai">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">בינה מלאכותית</span>
+      <h2>איך המחשב "רואה" מחילה?</h2>
+      <p class="sub">מודל ראייה ממוחשבת לומד מדוגמאות, בדיוק כמו שאנחנו לומדים לזהות דברים.</p>
+    </div>
+    <div class="ai-grid">
+      <ol class="learn">
+        <li><b>1</b><div><h4>אוספים תמונות</h4><p>מצלמים אלפי תמונות של שדות מהאוויר: עם מחילות ובלי מחילות.</p></div></li>
+        <li><b>2</b><div><h4>מסמנים (תיוג)</h4><p>אנשים מסמנים בכל תמונה מסגרת סביב כל מחילה, שביל או נזק. זה "דף התשובות" של המודל.</p></div></li>
+        <li><b>3</b><div><h4>המודל מתאמן</h4><p>המודל מנחש, בודק את עצמו מול התשובות ומתקן את עצמו שוב ושוב, עד שהוא מזהה היטב גם תמונות חדשות.</p></div></li>
+        <li><b>4</b><div><h4>בשטח</h4><p>על כל ממצא המודל אומר <b>מה</b> זה, <b>איפה</b> זה ו<b>כמה הוא בטוח</b> (למשל: "מחילה, 94%").</p></div></li>
+      </ol>
+      <div class="thr card">
+        <h3>ניסוי: סף הביטחון</h3>
+        <p>המודל לפעמים מתבלבל בין <b>מחילה</b> ל<b>אבן או צל</b>. אנחנו מחליטים מאיזה ציון ביטחון לקבל ממצא. הזיזו את הסף וראו מה קורה:</p>
+        <div class="tiles" id="tiles"></div>
+        <label class="rng"><span>סף ביטחון <b class="num" id="vThr2">70%</b></span><input type="range" min="30" max="95" step="5" value="70" id="rThr2"></label>
+        <div class="thr-score">
+          <div class="ok"><b class="num" id="sOk">0</b><span>זיהויים נכונים</span></div>
+          <div class="fp"><b class="num" id="sFp">0</b><span>אזעקות שווא</span></div>
+          <div class="fn"><b class="num" id="sFn">0</b><span>פספוסים</span></div>
+        </div>
+        <p class="hint" id="thrMsg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== מחשבון ===== -->
+<section class="sec sec-alt" id="calc">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">מחשבון טיסה</span>
+      <h2>באיזה גובה צריך לטוס?</h2>
+      <p class="sub">פתח מחילה הוא בקוטר של כ-4 ס"מ בלבד. ככל שהרחפן גבוה יותר הוא מכסה יותר שטח, אבל כל פיקסל בתמונה "מכסה" יותר קרקע, והמחילה נעשית קטנה ומטושטשת. מצאו את האיזון!</p>
+    </div>
+    <div class="calc card">
+      <div class="calc-ctrl">
+        <label class="rng big"><span>גובה טיסה <b class="num" id="vAlt">20 מ'</b></span><input type="range" min="10" max="80" value="20" id="rAlt"></label>
+        <svg viewBox="0 0 360 300" class="alt-svg" id="altSvg" aria-hidden="true"></svg>
+      </div>
+      <div class="calc-out">
+        <div class="pix">
+          <canvas id="pixCv" width="260" height="260"></canvas>
+          <small>כך תיראה מחילה בתמונה (ריבוע של 60×60 ס"מ)</small>
+        </div>
+        <div class="calc-nums">
+          <div><small>כל פיקסל מכסה</small><b class="num" id="cGsd">—</b></div>
+          <div><small>המחילה ברוחב</small><b class="num" id="cPx">—</b></div>
+          <div><small>שטח כל תמונה</small><b class="num" id="cFoot">—</b></div>
+          <div><small>שטח בטיסה אחת</small><b class="num" id="cArea">—</b></div>
+          <div class="verdict" id="cVerdict"></div>
+        </div>
+      </div>
+    </div>
+    <p class="formula">הנוסחה: <span class="ltr">GSD = (רוחב חיישן × גובה) ÷ (אורך מוקד × רוחב התמונה בפיקסלים)</span> · מצלמה: חיישן 1 אינץ', 20 מגה-פיקסל, עדשה 8.8 מ"מ · טיסה של 25 דקות במהירות 5 מ'/ש' עם חפיפה של 20%.</p>
+  </div>
+</section>
+
+<!-- ===== השפעה ===== -->
+<section class="sec" id="impact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">השפעה</span>
+      <h2>למה זה עדיף?</h2>
+    </div>
+    <div class="compare card">
+      <table>
+        <thead><tr><th></th><th>סקר ידני ברגל</th><th class="us">עין התנשמת <small>(רחפן + AI)</small></th></tr></thead>
+        <tbody>
+          <tr><th>זמן לסקר 100 דונם</th><td>יום עבודה שלם ויותר</td><td class="us">כ-15 דקות טיסה</td></tr>
+          <tr><th>כיסוי השדה</th><td>דגימות בנקודות בודדות</td><td class="us">כל השדה, שורה אחרי שורה</td></tr>
+          <tr><th>דיוק המיקום</th><td>הערכה בעין, רישום במחברת</td><td class="us">קואורדינטות GPS לכל ממצא</td></tr>
+          <tr><th>פגיעה ביבול</th><td>הליכה בין השורות</td><td class="us">אין, הכול מהאוויר</td></tr>
+          <tr><th>החלטה על תיבות</th><td>לפי ניסיון ותחושה</td><td class="us">לפי נתונים ואלגוריתם</td></tr>
+          <tr><th>מעקב לאורך זמן</th><td>קשה להשוות</td><td class="us">משווים מפות בין חודשים</td></tr>
+        </tbody>
+      </table>
+      <p class="hint">* הערכות לצורך המחשה.</p>
+    </div>
+    <div class="grid4 benefits">
+      <div><svg style="color:var(--green)"><use href="#i-leaf"/></svg><h4>לסביבה</h4><p>פחות רעלים בטבע, ושמירה על עופות דורסים, על חיות בר ועל חיות בית.</p></div>
+      <div><svg style="color:var(--gold)"><use href="#i-sprout"/></svg><h4>לחקלאים</h4><p>פחות נזק ליבולים ופחות הוצאות על חומרי הדברה.</p></div>
+      <div><svg style="color:var(--owl)"><use href="#i-owl"/></svg><h4>לעופות</h4><p>תיבות קינון במקומות הנכונים: הרבה מזון, מעט סכנות.</p></div>
+      <div><svg style="color:var(--crimson)"><use href="#i-chart"/></svg><h4>למדע</h4><p>נתונים מדויקים לחוקרים על פעילות מכרסמים לאורך עונות ושנים.</p></div>
+    </div>
+
+    <div class="future">
+      <h3>הצעד הבא</h3>
+      <div class="grid4">
+        <div><svg><use href="#i-thermo"/></svg><b>מצלמה תרמית</b><p>סריקות לילה: מכרסמים חמים ונראים היטב בתמונה תרמית.</p></div>
+        <div><svg><use href="#i-nest"/></svg><b>מעקב אחר תיבות</b><p>הרחפן יבדוק אילו תיבות מאוכלסות ויעדכן את ההמלצות.</p></div>
+        <div><svg><use href="#i-chip"/></svg><b>מודל מקומי</b><p>אימון המודל על תמונות אמיתיות משדות עמק יזרעאל.</p></div>
+        <div><svg><use href="#i-users"/></svg><b>אפליקציה לחקלאים</b><p>כל חקלאי יקבל את המפה וההמלצות ישר לטלפון.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== צוות ===== -->
+<footer class="foot" id="team">
+  <div class="wrap foot-in">
+    <img src="assets/logo.png" alt="לוגו חט&quot;ב אלזהראא – נצרת" class="foot-logo">
+    <div class="foot-text">
+      <h2 data-cfg="name">עין התנשמת</h2>
+      <p data-cfg="tagline"></p>
+      <div class="team">
+        <div><small>מגישים</small><ul data-cfg-list="students"></ul></div>
+        <div><small>מורה מנחה</small><p data-cfg="teacher"></p></div>
+        <div><small>בית הספר</small><p><span data-cfg="school"></span> · <span data-cfg="grade"></span></p><p data-cfg="year"></p></div>
+      </div>
+      <div class="foot-docs">
+        <a class="btn btn-gold btn-sm" href="slides.html"><svg><use href="#i-slides"/></svg>מצגת</a>
+        <a class="btn btn-ghost btn-sm" href="poster.html"><svg><use href="#i-poster"/></svg>פוסטר להדפסה</a>
+        <a class="btn btn-ghost btn-sm" href="guide.html"><svg><use href="#i-book"/></svg>מדריך לתלמידים</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/drone.js"></script>
+<script src="assets/js/field-sim.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>

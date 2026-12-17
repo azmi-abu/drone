@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מדריך לתלמידים · עין התנשמת | חט"ב אלזהראא – נצרת</title>
+<link rel="icon" href="assets/logo-transparent.png">
+<link rel="stylesheet" href="assets/css/base.css">
+<style>
+  @page { size: A4; margin: 14mm; }
+  body { background: #e9e1d0; font-size: 15px; line-height: 1.65; }
+
+  /* סרגל כלים */
+  .toolbar { position: sticky; top: 0; z-index: 10; display: flex; gap: .6rem; align-items: center; justify-content: center;
+    padding: .6rem 1rem; background: rgba(251,247,239,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .toolbar b { font-family: var(--f-display); font-weight: 400; font-size: 1.1rem; margin-inline-end: auto; }
+  .toolbar .in { width: 210mm; max-width: 100%; display: flex; gap: .6rem; align-items: center; }
+
+  /* דפים */
+  .sheet { width: 210mm; max-width: 100%; min-height: 297mm; margin: 10mm auto; padding: 16mm 15mm; background: var(--paper); border-radius: 6px;
+    box-shadow: 0 10px 40px rgba(23,35,28,.15); position: relative; }
+  .ch-head { display: flex; align-items: center; gap: .8rem; margin-bottom: 1.2rem; padding-bottom: .8rem; border-bottom: 3px solid var(--gold); }
+  .ch-num { width: 44px; height: 44px; border-radius: 50%; background: var(--crimson); color: #fff; display: grid; place-items: center; font-family: var(--f-display); font-size: 1.4rem; flex: none; }
+  .ch-head h2 { font-size: 2rem; margin: 0; }
+  .ch-head small { display: block; color: var(--muted); font-size: .9rem; }
+  h3 { font-size: 1.3rem; margin: 1.2rem 0 .4rem; }
+  p { margin: 0 0 .7em; }
+  .card { padding: 1rem 1.2rem; margin: .7rem 0; break-inside: avoid; box-shadow: none; border: 1px solid var(--line); }
+  .tip { background: #eef7f0; border: 1px solid #cfe9d6; color: #1f5b33; border-radius: var(--r-s); padding: .8rem 1rem; margin: .8rem 0; break-inside: avoid; }
+  .tip::before { content: "💡 "; }
+  .warn { background: #fdf3dc; border: 1px solid #f3dca5; color: #6b4705; border-radius: var(--r-s); padding: .8rem 1rem; margin: .8rem 0; break-inside: avoid; }
+
+  /* שער */
+  .cover { display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .cover::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 10px; background: linear-gradient(90deg, var(--crimson), var(--gold), var(--green)); border-radius: 6px 6px 0 0; }
+  .cover-logo { width: 62%; margin: 6mm auto 0; }
+  .cover-kicker { display: inline-block; background: var(--crimson); color: #fff; font-weight: 700; padding: .3em 1em; border-radius: 99px; font-size: 1rem; }
+  .cover h1 { font-size: 4.2rem; margin: .4rem 0 .2rem; line-height: 1; }
+  .cover .tag { font-size: 1.35rem; color: var(--ink-2); max-width: 26em; }
+  .cover-drone { width: 92%; margin: 0 auto; }
+  .cover-drone svg { width: 100%; height: auto; display: block; }
+  .cover-meta { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: .8rem; border-top: 2px solid var(--line); padding-top: 1rem; font-size: .95rem; }
+  .cover-meta small { display: block; color: var(--crimson); font-weight: 700; }
+  .cover-meta ul { list-style: none; margin: 0; padding: 0; }
+
+  /* מעלית */
+  .pitch-one { font-family: var(--f-display); font-size: 1.7rem; line-height: 1.3; background: #fff; border-right: 6px solid var(--crimson); padding: 1.2rem 1.4rem; border-radius: var(--r-s); margin: .6rem 0 1.4rem; }
+  .pitch3 { counter-reset: p; list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+  .pitch3 li { counter-increment: p; display: flex; gap: .8rem; align-items: flex-start; background: #fff; border-radius: var(--r-s); padding: .8rem 1rem; border: 1px solid var(--line); font-size: 1.1rem; }
+  .pitch3 li::before { content: counter(p); flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--gold); color: var(--night); display: grid; place-items: center; font-weight: 800; }
+  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: .6rem; margin-top: 1rem; }
+  .keys div { background: #fff; border-radius: var(--r-s); padding: .8rem; border: 1px solid var(--line); text-align: center; break-inside: avoid; }
+  .keys b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 1.6rem; color: var(--crimson); line-height: 1.2; }
+  .keys span { font-size: .85rem; color: var(--ink-2); }
+
+  /* מילון */
+  table.gl { width: 100%; border-collapse: collapse; font-size: .9rem; background: #fff; border-radius: var(--r-s); overflow: hidden; }
+  .gl th { background: var(--ink); color: #fff; text-align: right; padding: .5rem .7rem; font-weight: 700; }
+  .gl td { padding: .42rem .7rem; border-bottom: 1px solid var(--paper-2); vertical-align: top; }
+  .gl tr { break-inside: avoid; }
+  .gl td:first-child { font-weight: 800; white-space: nowrap; }
+  .gl td.ar { font-family: "Geeza Pro", "Noto Naskh Arabic", "Arial", "Tahoma", sans-serif; font-size: 1rem; color: #1f5b33; white-space: nowrap; }
+  .gl tr:nth-child(even) td { background: #fcfaf5; }
+
+  /* רחפן */
+  .diagram { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: .4rem; margin-bottom: .8rem; break-inside: avoid; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .dl-pill { fill: #fff; stroke: #e2d6c1; stroke-width: 1.5; }
+  .dl-num { fill: var(--ink); }
+  .dl-numt { fill: #fff; font: 800 17px Heebo, sans-serif; }
+  .dl-text { fill: var(--ink); font: 700 16.5px Heebo, sans-serif; }
+  .dl-line { stroke: #8d9a92; stroke-width: 1.6; stroke-dasharray: 5 4; }
+  .dl-arrow { fill: #8d9a92; }
+  .dl-ring { display: none; }
+  .parts { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .part-c { background: #fff; border: 1px solid var(--line); border-radius: var(--r-s); padding: .8rem 1rem; break-inside: avoid; }
+  .part-c h4 { font-family: var(--f-body); font-weight: 800; font-size: 1.05rem; margin: 0 0 .3rem; display: flex; gap: .5rem; align-items: center; }
+  .part-c h4 i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: .8rem; flex: none; }
+  .part-c p { font-size: .88rem; margin: 0 0 .4rem; color: var(--ink-2); }
+  .part-c .say { background: #fff6e3; border-radius: 8px; padding: .4rem .6rem; color: #6b4705; font-weight: 500; margin: 0; }
+  .part-c .say::before { content: "🎤 "; }
+
+  /* שלבים */
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; }
+  .steps li { display: flex; gap: .8rem; background: #fff; border: 1px solid var(--line); border-radius: var(--r-s); padding: .7rem 1rem; break-inside: avoid; }
+  .steps li > b { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--crimson); color: #fff; display: grid; place-items: center; font-size: 1.05rem; }
+  .steps h4 { font-family: var(--f-body); font-weight: 800; margin: 0 0 .15rem; font-size: 1.05rem; }
+  .steps p { margin: 0; font-size: .93rem; color: var(--ink-2); }
+  .algo { counter-reset: a; list-style: none; padding: 0; margin: .4rem 0; display: grid; gap: .35rem; }
+  .algo li { counter-increment: a; position: relative; padding-right: 2.1rem; font-size: .95rem; break-inside: avoid; }
+  .algo li::before { content: counter(a); position: absolute; right: 0; top: .1rem; width: 24px; height: 24px; border-radius: 6px; background: var(--owl); color: #fff; display: grid; place-items: center; font-size: .8rem; font-weight: 800; }
+
+  /* אמת/סימולציה */
+  .truth { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .truth > div { border-radius: var(--r); padding: 1rem 1.2rem; break-inside: avoid; }
+  .truth .real { background: #eef7f0; border: 1px solid #cfe9d6; }
+  .truth .sim { background: #fff6e3; border: 1px solid #f3dca5; }
+  .truth h4 { font-size: 1.25rem; margin: 0 0 .5rem; }
+  .truth ul { margin: 0; padding-right: 1.1rem; display: grid; gap: .3rem; font-size: .95rem; }
+
+  /* תסריט */
+  .role { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: 1rem 1.2rem; margin: .7rem 0; break-inside: avoid; }
+  .role-h { display: flex; align-items: center; gap: .7rem; margin-bottom: .5rem; }
+  .role-h .who { background: var(--ink); color: #fff; padding: .2em .8em; border-radius: 99px; font-weight: 800; }
+  .role-h h4 { font-family: var(--f-body); font-weight: 800; margin: 0; font-size: 1.1rem; }
+  .role-h .time { margin-inline-start: auto; background: var(--gold); color: var(--night); padding: .15em .7em; border-radius: 99px; font-weight: 800; font-size: .9rem; }
+  .say-box { background: #fcfaf5; border-right: 4px solid var(--crimson); padding: .6rem .9rem; border-radius: 6px; font-size: .97rem; }
+  .say-box p:last-child { margin: 0; }
+  .click { margin-top: .5rem; font-size: .88rem; color: var(--owl); background: #eef0fb; border-radius: 8px; padding: .45rem .7rem; }
+  .click::before { content: "🖱 מה לוחצים: "; font-weight: 800; }
+  .timeline { display: flex; border-radius: 99px; overflow: hidden; margin: .4rem 0 1rem; font-size: .82rem; font-weight: 700; color: #fff; }
+  .timeline span { padding: .35rem .6rem; text-align: center; }
+
+  /* שאלות */
+  .qa { break-inside: avoid; background: #fff; border: 1px solid var(--line); border-radius: var(--r-s); padding: .65rem 1rem; margin: .45rem 0; }
+  .qa .q { font-weight: 800; display: flex; gap: .5rem; }
+  .qa .q::before { content: "ש:"; color: var(--crimson); }
+  .qa .a { display: flex; gap: .5rem; margin-top: .2rem; font-size: .94rem; color: var(--ink-2); }
+  .qa .a::before { content: "ת:"; color: var(--green); font-weight: 800; }
+
+  /* רשימת בדיקה */
+  .check { list-style: none; padding: 0; margin: 0; display: grid; gap: .45rem; }
+  .check li { display: flex; gap: .7rem; align-items: flex-start; background: #fff; border: 1px solid var(--line); border-radius: var(--r-s); padding: .55rem .9rem; break-inside: avoid; }
+  .check li::before { content: ""; flex: none; width: 20px; height: 20px; border: 2.5px solid var(--ink); border-radius: 5px; margin-top: .2rem; }
+  kbd { font-family: var(--f-body); font-weight: 700; background: #fff; border: 1px solid #c9bfae; border-bottom-width: 3px; border-radius: 6px; padding: 0 .45em; font-size: .9em; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .foot-note { margin-top: 1.2rem; text-align: center; color: var(--muted); font-size: .85rem; }
+
+  @media print {
+    body { background: none; font-size: 13.5px; }
+    .toolbar { display: none; }
+    .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; border-radius: 0; background: none; break-before: page; }
+    .sheet:first-of-type { break-before: auto; }
+    .cover { min-height: 0; height: 262mm; gap: 4mm; }
+    .cover-logo { width: 48%; margin-top: 4mm; }
+    .cover h1 { font-size: 3.6rem; }
+    .cover-drone { width: 78%; }
+    .cover::before { border-radius: 0; }
+  }
+  @media screen and (max-width: 800px) { .sheet { padding: 8mm 6mm; } .parts, .truth, .keys { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="in">
+    <b>מדריך לתלמידים</b>
+    <a class="btn btn-sm btn-line" href="index.html">→ חזרה לאתר</a>
+    <button class="btn btn-sm btn-primary" onclick="window.print()">הדפסה / שמירה כ-PDF</button>
+  </div>
+</div>
+
+<!-- ============ 1. שער ============ -->
+<section class="sheet cover">
+  <img class="cover-logo" src="assets/logo.png" alt="לוגו חט&quot;ב אלזהראא – נצרת">
+  <div>
+    <span class="cover-kicker">מדריך לתלמידים: איך להסביר את הפרויקט</span>
+    <h1 data-cfg="name">עין התנשמת</h1>
+    <p class="tag" data-cfg="tagline"></p>
+  </div>
+  <div class="cover-drone" id="coverDrone"></div>
+  <div class="cover-meta">
+    <div><small>מגישים</small><ul data-cfg-list="students"></ul></div>
+    <div><small>מורה מנחה</small><span data-cfg="teacher"></span></div>
+    <div><small>בית הספר</small><span data-cfg="school"></span><br><span data-cfg="grade"></span> · <span data-cfg="year"></span></div>
+  </div>
+</section>
+
+<!-- ============ 2. הפרויקט בקצרה ============ -->
+<section class="sheet">
+  <div class="ch-head"><span class="ch-num">1</span><div><h2>הפרויקט בקצרה</h2><small>תלמדו את זה בעל פה. זה הדבר הכי חשוב.</small></div></div>
+
+  <h3>במשפט אחד</h3>
+  <div class="pitch-one">רחפן חכם שמוצא מכרסמים בשדות, כדי לדעת איפה להציב בתים לתנשמות ולבזים שיאכלו אותם, במקום להשתמש ברעל.</div>
+
+  <h3>בשלושה משפטים</h3>
+  <ol class="pitch3">
+    <li><span><b>הבעיה:</b> מכרסמים גורמים נזק גדול לשדות. החקלאים משתמשים ברעל, אבל הרעל הורג גם עופות דורסים וחיות אחרות.</span></li>
+    <li><span><b>הפתרון הטבעי:</b> תנשמות ובזים אוכלים הרבה מכרסמים. מציבים להם תיבות קינון בשדות. אבל צריך לדעת <b>איפה</b> בדיוק.</span></li>
+    <li><span><b>הרעיון שלנו:</b> רחפן מצלם את השדה, בינה מלאכותית מוצאת סימנים של מכרסמים, בונה מפה וממליצה על המקומות הכי טובים לתיבות.</span></li>
+  </ol>
+
+  <h3>מספרים שכדאי לזכור</h3>
+  <div class="keys">
+    <div><b class="ltr">2,000–6,000</b><span>מכרסמים בשנה למשפחת תנשמות אחת (הערכה)</span></div>
+    <div><b>20 מ'</b><span>גובה הטיסה שבחרנו</span></div>
+    <div><b>~7 פיקסלים</b><span>רוחב פתח מחילה (4 ס"מ) בתמונה</span></div>
+    <div><b>~180 דונם</b><span>נסרקים בטיסה אחת (25 דקות)</span></div>
+    <div><b>70%</b><span>סף הביטחון של ה-AI</span></div>
+    <div><b>5 שלבים</b><span>טיסה ← צילום ← AI ← מפה ← תיבות</span></div>
+  </div>
+
+  <div class="tip">בישראל פועל מאז שנות ה-80 מיזם להצבת תיבות קינון לתנשמות ולבזים בשדות. אנחנו לא ממציאים את התיבות. אנחנו מוסיפים <b>עיניים מהאוויר ונתונים</b> כדי להחליט איפה לשים אותן.</div>
+</section>
+
+<!-- ============ 3. מילון ============ -->
+<section class="sheet">
+  <div class="ch-head"><span class="ch-num">2</span><div><h2>מילון מונחים</h2><small>عبري – عربي · המילים שתשתמשו בהן בהצגה</small></div></div>
+  <table class="gl">
+    <thead><tr><th>מונח בעברית</th><th>بالعربية</th><th>הסבר פשוט</th></tr></thead>
+    <tbody>
+      <tr><td>רחפן</td><td class="ar" dir="rtl" lang="ar">طائرة مسيّرة (درون)</td><td>כלי טיס קטן בלי טייס. נשלט מרחוק או טס לבד לפי מסלול.</td></tr>
+      <tr><td>מדחף</td><td class="ar" dir="rtl" lang="ar">مروحة</td><td>"כנף" מסתובבת שדוחפת אוויר למטה ומרימה את הרחפן.</td></tr>
+      <tr><td>מכרסם</td><td class="ar" dir="rtl" lang="ar">قارض</td><td>בעל חיים קטן עם שיניים קדמיות חדות, כמו עכבר או נברן.</td></tr>
+      <tr><td>נברן השדה</td><td class="ar" dir="rtl" lang="ar">فأر الحقل</td><td>מכרסם שחי בשדות וגורם נזק רב ליבולים בישראל.</td></tr>
+      <tr><td>מחילה</td><td class="ar" dir="rtl" lang="ar">جُحر</td><td>מנהרה שהמכרסם חופר באדמה. "פתח מחילה" הוא החור שרואים מלמעלה.</td></tr>
+      <tr><td>תנשמת</td><td class="ar" dir="rtl" lang="ar">بومة الحظائر (البومة البيضاء)</td><td>ינשוף בהיר שצד בלילה בעזרת שמיעה מצוינת.</td></tr>
+      <tr><td>בז מצוי</td><td class="ar" dir="rtl" lang="ar">العوسق</td><td>עוף דורס קטן שצד ביום ומרחף במקום מעל השדה.</td></tr>
+      <tr><td>תיבת קינון</td><td class="ar" dir="rtl" lang="ar">صندوق تعشيش</td><td>"בית" מעץ על עמוד, שבו העופות מקננים ומגדלים גוזלים.</td></tr>
+      <tr><td>עוף דורס</td><td class="ar" dir="rtl" lang="ar">طائر جارح</td><td>ציפור שצדה בעלי חיים אחרים, כמו תנשמת ובז.</td></tr>
+      <tr><td>הרעלה משנית</td><td class="ar" dir="rtl" lang="ar">تسمم ثانوي</td><td>כשבעל חיים אוכל מכרסם מורעל, ומורעל בעצמו.</td></tr>
+      <tr><td>בינה מלאכותית (AI)</td><td class="ar" dir="rtl" lang="ar">ذكاء اصطناعي</td><td>תוכנה שלומדת מדוגמאות ומקבלת החלטות "חכמות".</td></tr>
+      <tr><td>ראייה ממוחשבת</td><td class="ar" dir="rtl" lang="ar">رؤية حاسوبية</td><td>תחום ב-AI שמלמד מחשב להבין מה יש בתמונה.</td></tr>
+      <tr><td>מודל</td><td class="ar" dir="rtl" lang="ar">نموذج</td><td>ה"מוח" של ה-AI: התוכנה שלמדה לזהות מחילות.</td></tr>
+      <tr><td>אימון מודל</td><td class="ar" dir="rtl" lang="ar">تدريب النموذج</td><td>השלב שבו המודל לומד מאלפי תמונות עם תשובות נכונות.</td></tr>
+      <tr><td>תיוג</td><td class="ar" dir="rtl" lang="ar">وسم البيانات (تصنيف)</td><td>סימון ביד של מסגרת סביב כל מחילה בתמונה, כדי ללמד את המודל.</td></tr>
+      <tr><td>סף ביטחון</td><td class="ar" dir="rtl" lang="ar">عتبة الثقة</td><td>הציון המינימלי שממנו מקבלים ממצא. אצלנו: 70%.</td></tr>
+      <tr><td>אזעקת שווא</td><td class="ar" dir="rtl" lang="ar">إنذار كاذب</td><td>המודל אמר "מחילה", אבל זו בכלל אבן או צל.</td></tr>
+      <tr><td>פספוס</td><td class="ar" dir="rtl" lang="ar">إخفاق في الكشف</td><td>הייתה מחילה אמיתית, אבל המודל לא זיהה אותה.</td></tr>
+      <tr><td>GPS</td><td class="ar" dir="rtl" lang="ar">نظام تحديد المواقع</td><td>מערכת לוויינים שאומרת לרחפן איפה הוא נמצא.</td></tr>
+      <tr><td>קואורדינטות</td><td class="ar" dir="rtl" lang="ar">إحداثيات</td><td>ה"כתובת" של נקודה על כדור הארץ: קו רוחב וקו אורך.</td></tr>
+      <tr><td>מפת חום</td><td class="ar" dir="rtl" lang="ar">خريطة حرارية</td><td>מפה צבעונית: אדום = הרבה פעילות, צהוב = בינונית, ירוק = מעט.</td></tr>
+      <tr><td>אלגוריתם</td><td class="ar" dir="rtl" lang="ar">خوارزمية</td><td>רשימת צעדים מסודרת שהמחשב מבצע כדי לפתור בעיה.</td></tr>
+      <tr><td>פיקסל</td><td class="ar" dir="rtl" lang="ar">بكسل</td><td>הנקודה הקטנה ביותר בתמונה דיגיטלית.</td></tr>
+      <tr><td>רזולוציה (GSD)</td><td class="ar" dir="rtl" lang="ar">دقة الصورة</td><td>כמה קרקע "נכנסת" בפיקסל אחד. אצלנו: 0.55 ס"מ.</td></tr>
+      <tr><td>דונם</td><td class="ar" dir="rtl" lang="ar">دونم</td><td>יחידת שטח של 1,000 מ"ר (בערך 2.5 מגרשי כדורסל).</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 4. חלקי הרחפן ============ -->
+<section class="sheet">
+  <div class="ch-head"><span class="ch-num">3</span><div><h2>חלקי הרחפן</h2><small>מה כל חלק עושה, ואיך להגיד את זה לשופטים במשפט אחד</small></div></div>
+  <div class="diagram" id="diagram"></div>
+  <div class="parts" id="parts"></div>
+  <div class="tip">רחפן עם ארבעה מדחפים נקרא <b>Quadcopter</b>. אפשר לומר לשופטים: "בחרנו בו כי הוא יכול לרחף במקום אחד ולצלם בדיוק, כמו בז שמרחף מעל טרף."</div>
+</section>
+
+<!-- ============ 5. איך זה עובד ============ -->
+<section class="sheet">
+  <div class="ch-head"><span class="ch-num">4</span><div><h2>איך זה עובד?</h2><small>חמשת השלבים, והמוח של ההמלצה: האלגוריתם</small></div></div>
+  <ol class="steps">
+    <li><b>1</b><div><h4>טיסה מעל השדה</h4><p>הרחפן ממריא וטס לבד במסלול הלוך-חזור, כמו מכסחת דשא, בגובה 20 מטרים, עד שכל השדה מכוסה.</p></div></li>
+    <li><b>2</b><div><h4>צילום הקרקע</h4><p>המצלמה מצלמת את האדמה מלמעלה. כל תמונה מכסה בערך 30×20 מטרים, ונשמרת עם מיקום GPS.</p></div></li>
+    <li><b>3</b><div><h4>ניתוח בבינה מלאכותית</h4><p>המודל מחפש בכל תמונה שלושה סוגי סימנים: <b>פתחי מחילות</b>, <b>שבילי תנועה</b> ו<b>נזקי אכילה</b>. כל ממצא מקבל ציון ביטחון. מקבלים רק ממצאים עם 70% ומעלה.</p></div></li>
+    <li><b>4</b><div><h4>מפת פעילות</h4><p>מכל הממצאים בונים מפת חום: אדום = פעילות גבוהה, צהוב = בינונית, ירוק = נמוכה. רואים מיד איפה המכרסמים מרוכזים.</p></div></li>
+    <li><b>5</b><div><h4>המלצה על תיבות קינון</h4><p>האלגוריתם בוחר את המקומות הכי טובים לתיבות של תנשמות ובזים, ומסביר למה בחר כל מקום.</p></div></li>
+  </ol>
+
+  <h3>איך האלגוריתם מחליט איפה לשים תיבה?</h3>
+  <ol class="algo">
+    <li>מחלקים את השדה לרשת של משבצות קטנות (20×20 מטרים). לכל משבצת יש "ציון פעילות" ממפת החום.</li>
+    <li><b>פוסלים מקומות מסוכנים:</b> קרוב מ-120 מטרים לכביש (תנשמות נפגעות ממכוניות) או קרוב מ-100 מטרים לבתים.</li>
+    <li>לכל מקום שנשאר בודקים: <b>כמה פעילות מכרסמים יש סביבו?</b> פעילות קרובה שווה יותר מפעילות רחוקה.</li>
+    <li><b>בונוס:</b> מקום בשולי שדה מקבל תוספת (התיבה לא מפריעה לחקלאי). מקום ליד עצים מקבל תוספת לבז (עמדת תצפית).</li>
+    <li>בוחרים את המקום עם הציון הכי גבוה ומציבים שם תיבה.</li>
+    <li>"מוחקים" את רוב הפעילות שהתיבה הזו כבר מכסה, כדי שהתיבה הבאה תלך לאזור אחר.</li>
+    <li>שומרים מרחק: לפחות 260 מטרים בין תיבות של תנשמות, וקצת פחות בין תיבות של בזים.</li>
+    <li>חוזרים על הצעדים עד שכל התיבות מוצבות. בסוף מחשבים <b>"כיסוי כולל"</b>: כמה אחוזים מפעילות המכרסמים התיבות מכסות.</li>
+  </ol>
+  <div class="tip">לשיטה כזאת קוראים <b>אלגוריתם חמדני (Greedy)</b>: בכל צעד בוחרים את האפשרות הכי טובה כרגע. באתר אפשר להזיז את הסליידרים ולראות את התיבות זזות בזמן אמת. זה מרשים מאוד את השופטים!</div>
+</section>
+
+<!-- ============ 6. אמת וסימולציה ============ -->
+<section class="sheet">
+  <div class="ch-head"><span class="ch-num">5</span><div><h2>מה אמיתי ומה סימולציה?</h2><small>כנות היא נקודת חוזק. שופטים מעריכים את זה.</small></div></div>
+  <div class="truth">
+    <div class="real">
+      <h4>✓ עובד באמת</h4>
+      <ul>
+        <li>חישוב מפת הפעילות (מפת החום) מתוך הממצאים.</li>
+        <li>האלגוריתם שבוחר מיקומים לתיבות, כולל המרחקים, הבונוסים והכיסוי.</li>
+        <li>מחשבון הטיסה: הנוסחה של הרזולוציה (GSD) והשטח בטיסה.</li>
+        <li>כל שינוי בסליידרים מחשב הכול מחדש.</li>
+      </ul>
+    </div>
+    <div class="sim">
+      <h4>◐ סימולציה (הדגמה)</h4>
+      <ul>
+        <li>השדה, המחילות, השבילים והאבנים נוצרים במחשב.</li>
+        <li>ציוני הביטחון של ה-AI מדומים. אין עדיין מודל אמיתי שאומן.</li>
+        <li>בסימולציה, שטח הצילום מוגדל כדי שהסריקה תהיה קצרה.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>מה צריך כדי שזה יעבוד במציאות?</h3>
+  <ol class="algo">
+    <li>לצלם מהאוויר הרבה שדות אמיתיים (למשל בעמק יזרעאל).</li>
+    <li>לתייג את התמונות: לסמן ביד מחילות, שבילים ונזקים.</li>
+    <li>לאמן מודל ראייה ממוחשבת על התמונות האלה ולבדוק כמה הוא מדויק.</li>
+    <li>להתקין את המודל על המחשב הקטן ברחפן (יחידת העיבוד).</li>
+    <li>לעבוד יחד עם חוקרים וחקלאים ולבדוק אם התיבות מאוכלסות.</li>
+  </ol>
+
+  <div class="warn"><b>איך להגיד את זה לשופטים:</b> "הסימולציה מראה איך המערכת עובדת. השדה נוצר במחשב, אבל המפה והאלגוריתם של התיבות מחשבים באמת. כדי להפוך את זה למוצר אמיתי, השלב הבא הוא לאמן מודל על תמונות אמיתיות משדות."</div>
+</section>
+
+<!-- ============ 7. תסריט ============ -->
+<section class="sheet">
+  <div class="ch-head"><span class="ch-num">6</span><div><h2>תסריט ההצגה</h2><small>ארבעה מציגים · בערך <span class="ltr">5:30</span> דקות</small></div></div>
+  <div class="timeline">
+    <span style="flex:1;background:var(--crimson)">1 · הבעיה <span class="ltr">1:00</span></span>
+    <span style="flex:1.25;background:var(--owl)">2 · פתרון ורחפן <span class="ltr">1:15</span></span>
+    <span style="flex:2;background:var(--green)">3 · הדגמה חיה <span class="ltr">2:00</span></span>
+    <span style="flex:1.25;background:var(--kestrel)">4 · AI וסיכום <span class="ltr">1:15</span></span>
+  </div>
+
+  <div class="role">
+    <div class="role-h"><span class="who">תלמיד/ה 1</span><h4>פתיחה והבעיה</h4><span class="time ltr">1:00</span></div>
+    <div class="say-box">
+      <p>"שלום, אנחנו תלמידי כיתה ט' מחטיבת הביניים אלזהראא בנצרת. הפרויקט שלנו נקרא <b>עין התנשמת</b>."</p>
+      <p>"מכרסמים, כמו נברן השדה, חופרים מחילות ואוכלים יבולים. החקלאים משתמשים ברעל. אבל הרעל לא עוצר אצל המכרסמים: עופות דורסים, חתולים וכלבים אוכלים מכרסם מורעל ומתים גם הם. לזה קוראים <b>הרעלה משנית</b>."</p>
+      <p>"ובנוסף, כדי לדעת איפה המכרסמים, צריך ללכת ברגל בשדה ולחפש. זה לוקח ימים."</p>
+    </div>
+    <div class="click">במצגת: שקופית הפתיחה, ואחריה שקופיות הבעיה (חץ שמאלה <kbd>←</kbd>).</div>
+  </div>
+
+  <div class="role">
+    <div class="role-h"><span class="who">תלמיד/ה 2</span><h4>הפתרון הטבעי והרחפן</h4><span class="time ltr">1:15</span></div>
+    <div class="say-box">
+      <p>"בטבע יש לנו שני שומרים: <b>התנשמת</b> צדה בלילה, ו<b>הבז</b> צד ביום. משפחת תנשמות אחת אוכלת אלפי מכרסמים בשנה. בישראל מציבים להם תיבות קינון כבר משנות ה-80. השאלה היא: איפה בדיוק לשים את התיבות?"</p>
+      <p>"בשביל זה בנינו את הרחפן שלנו. יש לו מצלמה חדה, GPS, חיישני מכשולים, מחשב בינה מלאכותית, סוללה, אנטנות וארבעה מדחפים. ארבעה מדחפים מאפשרים לו לרחף במקום, בדיוק כמו הבז."</p>
+    </div>
+    <div class="click">באתר: לגלול לחלק "הרחפן" וללחוץ "סיור אוטומטי", או ללחוץ על 2–3 חלקים (מצלמה, יחידת AI, GPS).</div>
+  </div>
+
+  <div class="role">
+    <div class="role-h"><span class="who">תלמיד/ה 3</span><h4>הדגמה חיה: מרכז הבקרה</h4><span class="time ltr">2:00</span></div>
+    <div class="say-box">
+      <p>"עכשיו נשלח את הרחפן למשימה. זה שדה של כ-960 דונם בעמק יזרעאל."</p>
+      <p>"הרחפן טס במסלול הלוך-חזור. כאן (מצביעים על <b>מצלמת הרחפן</b>) רואים מה המצלמה רואה, ואת המסגרות שה-AI מסמן: מחילה, שביל, נזק, עם אחוז הביטחון."</p>
+      <p>"ראיתם? חיישני המכשולים זיהו עמוד חשמל, והרחפן עוקף."</p>
+      <p>"בסוף הטיסה ה-AI מסכם, ונבנית <b>מפת פעילות</b>: אדום זה הרבה מכרסמים. ועכשיו האלגוריתם מציב תיבות: כחול לתנשמות, כתום לבזים. לכל תיבה יש הסבר: כמה פעילות היא מכסה וכמה היא רחוקה מהכביש."</p>
+      <p>"ואם נשנה משהו, למשל נזיז את המרחק מהכביש, הכול מחושב מחדש."</p>
+    </div>
+    <div class="click">באתר: "סימולציה חיה" ← "התחילו משימה" ← מהירות <b>×3</b> ← להצביע על המצלמה ועל הודעת המכשול ← לחכות לתיבות ← להזיז את הסליידר "מרחק מינימלי מכביש" ← ללחוץ על תיבה ברשימה.</div>
+  </div>
+
+  <div class="role">
+    <div class="role-h"><span class="who">תלמיד/ה 4</span><h4>איך ה-AI רואה, וסיכום</h4><span class="time ltr">1:15</span></div>
+    <div class="say-box">
+      <p>"איך המחשב יודע מה זו מחילה? מראים לו אלפי תמונות מסומנות, והוא לומד. לפעמים הוא מתבלבל בין מחילה לאבן. לכן קבענו <b>סף ביטחון של 70%</b>: איזון בין אזעקות שווא לפספוסים."</p>
+      <p>"טסים בגובה 20 מטרים: שם מחילה של 4 ס"מ היא בערך 7 פיקסלים, ברורה מספיק, וטיסה אחת מכסה כ-180 דונם."</p>
+      <p>"היתרונות: פחות רעל, שמירה על העופות, פחות נזק לחקלאים ונתונים לחוקרים. בעתיד: מצלמה תרמית לסריקות לילה ואפליקציה לחקלאים. תודה רבה!"</p>
+    </div>
+    <div class="click">באתר: "איך ה-AI רואה" ← להזיז את סליידר הסף ← "מחשבון טיסה" ← להזיז את הגובה ל-60 ולחזור ל-20.</div>
+  </div>
+</section>
+
+<!-- ============ 8. שאלות ============ -->
+<section class="sheet">
+  <div class="ch-head"><span class="ch-num">7</span><div><h2>שאלות צפויות מהשופטים</h2><small>תשובות קצרות ובטוחות. לא יודעים? אומרים: "שאלה טובה, זה חלק מהשלב הבא שלנו."</small></div></div>
+
+  <div class="qa"><div class="q">למה רחפן עם ארבעה מדחפים ולא רחפן עם כנפיים?</div><div class="a">רחפן עם ארבעה מדחפים יכול לרחף במקום, לטוס לאט ונמוך ולצלם תמונות חדות. רחפן עם כנפיים מהיר יותר, אבל לא יכול לעצור מעל נקודה.</div></div>
+  <div class="qa"><div class="q">מה קורה ברוח או בגשם?</div><div class="a">לא טסים בגשם או ברוח חזקה. מתכננים טיסה בבוקר שקט. ברוח קלה, המייצב (גימבל) שומר על תמונה יציבה וחדה.</div></div>
+  <div class="qa"><div class="q">כמה ה-AI מדויק?</div><div class="a">זה תלוי באימון. כל ממצא מקבל ציון ביטחון, ואנחנו בוחרים סף של 70%, איזון בין אזעקות שווא לפספוסים. ככל שמאמנים על יותר תמונות מקומיות, הדיוק עולה.</div></div>
+  <div class="qa"><div class="q">למה דווקא 20 מטרים?</div><div class="a">בגובה הזה כל פיקסל הוא 0.55 ס"מ, ופתח מחילה של 4 ס"מ הוא כ-7 פיקסלים, ברור מספיק. ועדיין כל תמונה מכסה 30×20 מטרים, וטיסה אחת מכסה כ-180 דונם. (אפשר להראות במחשבון באתר.)</div></div>
+  <div class="qa"><div class="q">איך יודעים שמחילה פעילה ולא ישנה?</div><div class="a">מחפשים סימנים נוספים: אדמה טרייה ליד הפתח, שבילים ונזקי אכילה קרובים. ובנוסף טסים שוב אחרי כמה ימים ומשווים. מחילות חדשות מראות שיש פעילות.</div></div>
+  <div class="qa"><div class="q">מה עם פרטיות?</div><div class="a">הרחפן מצלם רק קרקע של שדות, כלפי מטה, באישור החקלאי. במפה יש אזור אסור סביב הבתים, ולא טסים מעליהם.</div></div>
+  <div class="qa"><div class="q">כמה זה עולה?</div><div class="a">רחפן אחד יכול לסרוק שדות של הרבה חקלאים באזור, כך שהעלות מתחלקת. בנוסף חוסכים כסף על רעלים ועל נזק ליבולים.</div></div>
+  <div class="qa"><div class="q">ומה אם הסוללה נגמרת באמצע?</div><div class="a">הסוללה מספיקה לכ-30 דקות, ואנחנו מתכננים 25 דקות סריקה כדי להשאיר רזרבה. כשהסוללה עומדת להיגמר הרחפן חוזר לבד, מחליפים סוללה וממשיכים מאותה נקודה.</div></div>
+  <div class="qa"><div class="q">למה גם תנשמות וגם בזים?</div><div class="a">התנשמת צדה בלילה והבז ביום. ביחד הם עובדים "משמרת מלאה" בשדה.</div></div>
+  <div class="qa"><div class="q">האם מותר להטיס רחפן בשדה?</div><div class="a">בישראל יש כללים של רשות התעופה האזרחית להטסת רחפנים. בפרויקט אמיתי יטיס מפעיל מוסמך, לפי הכללים ובאישור החקלאי.</div></div>
+  <div class="qa"><div class="q">מה אם התנשמות לא יגיעו לתיבה?</div><div class="a">לא כל תיבה מתאכלסת מיד. לכן אנחנו בוחרים מקומות עם הרבה מזון ומעט סכנות. בשלב הבא הרחפן יבדוק אילו תיבות מאוכלסות, ונעדכן את ההמלצות.</div></div>
+  <div class="qa"><div class="q">למה זה עדיף על רעל?</div><div class="a">רעל הורג גם טורפים וחיות אחרות (הרעלה משנית) ופוגע בסביבה. עופות דורסים הם הדברה טבעית, שעובדת כל השנה ולא מזיקה.</div></div>
+  <div class="qa"><div class="q">מה החידוש שלכם? הרי כבר מציבים תיבות בישראל.</div><div class="a">נכון, אבל היום מחליטים איפה לשים תיבה לפי ניסיון ותחושה. אנחנו מוסיפים נתונים: מפה מדויקת של פעילות המכרסמים, ואלגוריתם שמסביר כל בחירה.</div></div>
+  <div class="qa"><div class="q">מה בפרויקט עובד באמת?</div><div class="a">מפת הפעילות, אלגוריתם התיבות ומחשבון הטיסה מחשבים באמת. השדה והסימנים בסימולציה נוצרים במחשב. השלב הבא הוא לאמן מודל על תמונות אמיתיות.</div></div>
+  <div class="qa"><div class="q">מה הצעד הבא? וחקלאים יוכלו להשתמש בזה?</div><div class="a">כן! השלבים הבאים: מצלמה תרמית לסריקות לילה, מעקב אחרי תיבות, אימון מודל על תמונות מעמק יזרעאל, ואפליקציה שבה כל חקלאי יקבל את המפה וההמלצות לטלפון.</div></div>
+</section>
+
+<!-- ============ 9. יום התחרות ============ -->
+<section class="sheet">
+  <div class="ch-head"><span class="ch-num">8</span><div><h2>יום התחרות: רשימת בדיקה</h2><small>לסמן ✓ על כל שורה</small></div></div>
+  <h3>יום לפני</h3>
+  <ul class="check">
+    <li>לכתוב את השמות של כולם בקובץ <b>assets/js/config.js</b> (שמות התלמידים והמורה). הם יופיעו אוטומטית באתר, במצגת, בפוסטר ובמדריך.</li>
+    <li>לתרגל את התסריט עם שעון עצר, לפחות 3 פעמים. המטרה: <span class="ltr">5:30</span> דקות.</li>
+    <li>לתרגל את ההדגמה החיה: "התחילו משימה", מהירות ×3, סליידרים.</li>
+    <li>להעתיק את כל תיקיית הפרויקט ל-<b>USB</b>, כולל קובצי PDF של הפוסטר, המצגת והמדריך (גיבוי).</li>
+    <li>להדפיס את הפוסטר ואת המדריך הזה.</li>
+  </ul>
+  <h3>ביום התחרות</h3>
+  <ul class="check">
+    <li>מחשב נייד טעון + מטען.</li>
+    <li>לפתוח את <b>index.html</b> בדפדפן Chrome. האתר עובד גם <b>בלי אינטרנט</b>.</li>
+    <li>מסך מלא: <kbd>F11</kbd> (במק: <kbd>Ctrl</kbd>+<kbd>Cmd</kbd>+<kbd>F</kbd>).</li>
+    <li>במצגת (slides.html): <kbd>←</kbd> / <kbd>→</kbd> מעבר בין שקופיות, <kbd>N</kbd> הערות למציג, <kbd>F</kbd> מסך מלא.</li>
+    <li>לפני שהשופטים מגיעים: ללחוץ "שדה חדש" או לרענן את הדף, כדי שההדגמה תתחיל מההתחלה.</li>
+    <li>להחליט מראש מי עונה על איזה סוג שאלה (רחפן, AI, עופות, אלגוריתם).</li>
+    <li>לחייך, לדבר לאט ולהסתכל על השופטים. אתם המומחים לפרויקט הזה!</li>
+  </ul>
+  <p class="foot-note"><span data-cfg="name"></span> · <span data-cfg="schoolShort"></span> · <span data-cfg="year"></span></p>
+</section>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/drone.js"></script>
+<script>
+  (function () {
+    const SAY = {
+      camera: "המצלמה היא העיניים של הרחפן: היא מצלמת את האדמה מלמעלה, כל כך חד שרואים חור של 4 ס\"מ.",
+      gps: "ה-GPS נותן לכל תמונה ולכל ממצא כתובת מדויקת על המפה.",
+      sensors: "החיישנים רואים עצים ועמודי חשמל, והרחפן עוקף אותם ולא מתנגש.",
+      ai: "זה המוח: מחשב קטן שמנתח את התמונות כבר באוויר ומוצא סימני מכרסמים.",
+      battery: "הסוללה נותנת כ-30 דקות טיסה, וכשהיא עומדת להיגמר הרחפן חוזר לבד.",
+      wireless: "האנטנות שולחות את הנתונים בזמן אמת, אז רואים את המפה נבנית עוד בזמן הטיסה.",
+      motors: "ארבעה מדחפים מאפשרים לרחף במקום אחד, בדיוק כמו בז שמחפש טרף."
+    };
+    document.getElementById("coverDrone").innerHTML = DroneArt.svg({ prefix: "c", labels: false, cone: true, viewBox: "130 140 740 460" });
+    document.getElementById("diagram").innerHTML = DroneArt.svg({ prefix: "g" });
+    document.getElementById("parts").innerHTML = DroneArt.PARTS.map(p => `
+      <div class="part-c">
+        <h4><i>${p.n}</i>${p.name}</h4>
+        <p>${p.func}</p>
+        <p class="say">${SAY[p.id]}</p>
+      </div>`).join("");
+  })();
+</script>
+</body>
+</html>
