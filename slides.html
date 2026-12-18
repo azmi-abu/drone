@@ -48,6 +48,7 @@
   .s-title .chip img { height: 64px; }
   .s-title h1 { white-space: nowrap; font-size: 128px; line-height: 1; margin: 34px 0 16px; background: linear-gradient(90deg, #fff 10%, var(--gold-l) 60%, var(--gold)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .s-title .tag { font-size: 38px; color: #e8eef5; line-height: 1.3; font-family: var(--f-display); }
+  .s-title .official { margin-top: 14px; font-size: 22px; color: var(--gold-l); }
   .s-title .who { margin-top: 40px; font-size: 22px; color: #b9c7d4; }
   .s-title .who b { color: var(--gold-l); font-weight: 700; }
   .s-title .dr svg { width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(0,0,0,.5)); animation: hov 4s ease-in-out infinite; }
@@ -107,7 +108,9 @@
   .dl-ring { fill: none; stroke: none; }
 
   /* שלבים */
-  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin: auto 0 80px; position: relative; }
+  .pro { position: absolute; bottom: 86px; right: 100px; left: 100px; background: #fff8e6; border: 2px solid #f3dc9e; border-radius: 18px; padding: 14px 22px; font-size: 21px; color: var(--ink-2); }
+  .pro b { color: #8a5a06; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 22px; margin: auto 0 150px; position: relative; }
   .steps::before { content: ""; position: absolute; top: 62px; right: 10%; left: 10%; height: 4px; background: repeating-linear-gradient(90deg, var(--gold) 0 14px, transparent 14px 24px); }
   .step { text-align: center; position: relative; }
   .step .o { width: 128px; height: 128px; border-radius: 50%; margin: 0 auto 22px; display: grid; place-items: center; background: #fff; border: 5px solid var(--gold); box-shadow: var(--shadow); }
@@ -238,7 +241,8 @@
     <div>
       <div class="chip anim"><img src="assets/logo-transparent.png" alt=""><span data-cfg="school"></span></div>
       <h1 class="anim d1" data-cfg="name">עין התנשמת</h1>
-      <div class="tag anim d2">רחפן חכם שמוצא מכרסמים,<br>כדי שהתנשמות והבזים ימצאו בית</div>
+      <div class="tag anim d2">רחפן חכם שמאתר סימני מכרסמים,<br>כדי שהתנשמות והבזים ימצאו בית</div>
+      <div class="official anim d2" data-cfg="tagline"></div>
       <div class="who anim d3"><b>מגישים:</b> <span data-cfg="students"></span><br><b>מנחה:</b> <span data-cfg="teacher"></span> · <span data-cfg="grade"></span> · <span data-cfg="year"></span></div>
     </div>
     <div class="dr anim d2" id="titleDrone"></div>
@@ -302,7 +306,7 @@
 <!-- 5 השאלה -->
 <section class="slide s-q dark">
   <div class="q anim">אבל <em>איפה</em> בדיוק<br>להציב כל תיבה?</div>
-  <p class="ans anim d2">תיבה במקום הלא נכון לא תעזור. <b>עין התנשמת</b> הוא רחפן שסורק את השדה, מוצא איפה המכרסמים, <b>וממליץ</b> איפה להציב את התיבות.</p>
+  <p class="ans anim d2">תיבה במקום הלא נכון לא תעזור. <b>עין התנשמת</b> הוא רחפן שסורק את השדה, מאתר סימנים לפעילות מכרסמים <b>וממליץ</b> איפה להציב את התיבות.</p>
   <aside class="notes">כאן נכנס הפרויקט שלנו. השאלה החשובה היא <b>איפה</b> להציב כל תיבה. אם התיבה רחוקה מהמכרסמים, היא לא תעזור. בנינו רחפן שמוצא את המכרסמים וממליץ על המיקום הכי טוב.</aside>
 </section>
 
@@ -326,8 +330,9 @@
     <div class="step anim d4"><span class="n">4</span><div class="o"><svg><use href="#i-map"/></svg></div><h3>מפת פעילות</h3><p>אזורים של פעילות גבוהה, בינונית ונמוכה</p></div>
     <div class="step anim d5"><span class="n">5</span><div class="o"><svg><use href="#i-nest"/></svg></div><h3>המלצה</h3><p>המיקומים הכי טובים לתיבות קינון</p></div>
   </div>
+  <div class="pro anim d5"><b>⚠ הערה מקצועית:</b> הרחפן מזהה סימנים <b>גלויים</b> על פני הקרקע המעידים על פעילות <b>אפשרית</b> של מכרסמים, ולא מכרסמים מתחת לקרקע. לכן מאמתים את הממצאים גם בבדיקה בשטח.</div>
   <div class="foot"><span data-cfg="name"></span><span class="pgn"></span><img src="assets/logo-transparent.png" alt=""></div>
-  <aside class="notes">התהליך כולל <b>חמישה שלבים</b>: הרחפן טס לבד מעל השדה, מצלם את הקרקע, הבינה המלאכותית מנתחת את התמונות, נבנית מפת פעילות, ולבסוף מתקבלת המלצה על מיקומים לתיבות.</aside>
+  <aside class="notes">התהליך כולל <b>חמישה שלבים</b>: הרחפן טס לבד מעל השדה, מצלם את הקרקע, הבינה המלאכותית מנתחת את התמונות, נבנית מפת פעילות, ולבסוף מתקבלת המלצה על מיקומים לתיבות. <b>חשוב:</b> הרחפן רואה רק סימנים על פני הקרקע, ולכן מאמתים את הממצאים גם בבדיקה בשטח.</aside>
 </section>
 
 <!-- 8 AI -->
@@ -428,7 +433,7 @@
   <div class="kicker anim">הצעד הבא</div>
   <h2 class="t anim">לאן אפשר להמשיך?</h2>
   <div class="cards c4">
-    <div class="card2 anim d1"><div class="ic"><svg><use href="#i-thermo"/></svg></div><h3>מצלמה תרמית</h3><p>סריקות לילה: מכרסמים חמים ונראים היטב בתמונה תרמית.</p></div>
+    <div class="card2 anim d1"><div class="ic"><svg><use href="#i-thermo"/></svg></div><h3>מצלמה תרמית</h3><p>סריקות לילה: זיהוי מכרסמים פעילים על פני השטח לפי החום שלהם.</p></div>
     <div class="card2 anim d2"><div class="ic"><svg><use href="#i-nest"/></svg></div><h3>מעקב אחר תיבות</h3><p>לבדוק אילו תיבות מאוכלסות ולעדכן את ההמלצות.</p></div>
     <div class="card2 anim d3"><div class="ic"><svg><use href="#i-chip"/></svg></div><h3>מודל מקומי</h3><p>לאמן את המודל על תמונות אמיתיות מעמק יזרעאל.</p></div>
     <div class="card2 anim d4"><div class="ic"><svg><use href="#i-users"/></svg></div><h3>אפליקציה לחקלאים</h3><p>המפה וההמלצות ישר לטלפון של החקלאי.</p></div>

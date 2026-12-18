@@ -393,3 +393,18 @@
 /* אנימציית כניסה */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.in { opacity: 1; transform: none; }
+
+/* תוספות לפי המסמך העברי */
+.official { font-size: 1rem; color: var(--gold-l); font-weight: 500; margin: -.4rem 0 1rem; max-width: 36em; }
+.pro-note { margin-top: 2.6rem; display: flex; gap: 1rem; align-items: flex-start; background: #fff8e6; border: 1px solid #f3dc9e; border-inline-start: 6px solid var(--gold); border-radius: var(--r); padding: 1.2rem 1.4rem; }
+.pro-note > svg { width: 30px; height: 30px; flex: none; color: #b7791f; margin-top: .2rem; }
+.pro-note b { font-size: 1.1rem; }
+.pro-note p { margin: .2rem 0 0; color: var(--ink-2); font-size: 1.04rem; }
+.real-parts { margin-top: 2.2rem; }
+.real-parts h3 { font-size: 1.6rem; }
+.rp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
+.rp-grid figure { margin: 0; display: grid; grid-template-columns: 180px 1fr; gap: 1.2rem; align-items: center; padding: 1.1rem; }
+.rp-grid img { width: 180px; height: 140px; object-fit: contain; background: #fff; border-radius: var(--r-s); }
+.rp-grid figcaption { color: var(--ink-2); font-size: .97rem; }
+.rp-grid figcaption b { display: block; color: var(--ink); font-size: 1.15rem; margin-bottom: .2rem; }
+@media (max-width: 800px) { .rp-grid { grid-template-columns: 1fr; } .rp-grid figure { grid-template-columns: 120px 1fr; } .rp-grid img { width: 120px; height: 100px; } }

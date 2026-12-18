@@ -105,6 +105,7 @@
   .foot .team small { color: var(--gold); font-weight: 700; display: block; font-size: 18px; }
   .foot img { height: 110px; background: #fff; border-radius: 18px; padding: 8px 14px; }
 
+  .official { margin-top: 12px; font-size: 22px; color: var(--gold-l); font-weight: 500; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
   .col { display: flex; flex-direction: column; gap: 20px; }
   .body { gap: 0 !important; padding-top: 36px !important; }
@@ -155,7 +156,8 @@
       <div>
         <div class="logo"><img src="assets/logo-transparent.png" alt=""><span><span data-cfg="school"></span><br><small style="color:var(--muted)"><span data-cfg="grade"></span> · <span data-cfg="year"></span></small></span></div>
         <h1 data-cfg="name">עין התנשמת</h1>
-        <div class="tag">רחפן חכם שמוצא מכרסמים,<br>כדי שהתנשמות והבזים ימצאו בית</div>
+        <div class="tag">רחפן חכם שמאתר סימני מכרסמים,<br>כדי שהתנשמות והבזים ימצאו בית</div>
+        <div class="official" data-cfg="tagline"></div>
       </div>
       <div class="dr" id="headDrone"></div>
     </div>
@@ -202,7 +204,7 @@
           <div class="sec-t"><b>🗺</b><h2>התוצאה: מפת פעילות + תיבות</h2></div>
           <canvas id="m2" width="1320" height="880"></canvas>
           <div class="legend"><span><i style="background:#d6204f"></i>פעילות גבוהה</span><span><i style="background:#f2c432"></i>בינונית</span><span><i style="background:#3fae5a"></i>נמוכה</span><span><svg width="26" height="26" style="color:var(--owl)"><use href="#i-owl"/></svg>תנשמת</span><span><svg width="26" height="26" style="color:var(--kestrel)"><use href="#i-kestrel"/></svg>בז</span><span><i style="background:rgba(214,32,79,.25);border:2px dashed #d6204f"></i>אסור (כביש / בתים)</span></div>
-          <p class="small">האלגוריתם בוחר נקודות <b>קרובות לפעילות</b>, לפחות <b>120 מ' מכביש</b> ו-<b>100 מ' מבתים</b>, עם מרחק בין התיבות ובונוס לשולי שדה ולעצים. <span id="lvTxt"></span></p>
+          <p class="small">האלגוריתם בוחר נקודות <b>קרובות לפעילות</b>, לפחות <b>120 מ' מכביש</b> ו-<b>100 מ' מבתים</b>, עם מרחק בין התיבות ובונוס לשולי שדה ולעצים. <span id="lvTxt"></span><br><b style="color:#8a5a06">⚠ הרחפן מזהה סימנים גלויים בלבד, ולכן מאמתים את הממצאים גם בבדיקה בשטח.</b></p>
         </section>
         <div class="row" style="grid-template-columns:1fr 1fr">
           <section class="box">
