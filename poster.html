@@ -2,7 +2,8 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- בטלפון: מציגים את הפוסטר כעמוד שלם שאפשר להגדיל באצבעות -->
+<meta name="viewport" content="width=1640">
 <title>פוסטר · עין התנשמת | חט"ב אלזהראא – נצרת</title>
 <link rel="icon" href="assets/logo-transparent.png">
 <link rel="stylesheet" href="assets/css/base.css">
@@ -10,10 +11,10 @@
   /* הפוסטר בנוי ביחס של דפי A (1:1.414) ומודפס היטב ב-A3 / A2 / A1 */
   @page { size: 1587px 2245px; margin: 0; }
   body { background: #2a2f33; margin: 0; }
-  .viewport { padding: 30px 0 60px; display: flex; justify-content: center; }
-  .poster { width: 1587px; height: 2245px; background: var(--paper); position: relative; overflow: hidden; transform-origin: top center; box-shadow: 0 30px 80px rgba(0,0,0,.5); display: flex; flex-direction: column; }
+  .viewport { position: relative; margin: 30px auto 60px; width: 1587px; height: 2245px; }
+  .poster { width: 1587px; height: 2245px; background: var(--paper); position: absolute; top: 0; left: 0; overflow: hidden; transform-origin: 0 0; box-shadow: 0 30px 80px rgba(0,0,0,.5); display: flex; flex-direction: column; }
   .bar { position: fixed; top: 12px; left: 12px; z-index: 5; display: flex; gap: 8px; }
-  @media print { *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; } svg, .dr svg, .mapcv, canvas { filter: none !important; } body { background: none; } .viewport { padding: 0; display: block; height: auto !important; } .poster { transform: none !important; box-shadow: none; } .bar { display: none; } }
+  @media print { *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; } svg, .dr svg, .mapcv, canvas { filter: none !important; } body { background: none; } .viewport { margin: 0; position: static; width: auto !important; height: auto !important; } .poster { position: relative; transform: none !important; box-shadow: none; } .bar { display: none; } }
 
   /* כותרת */
   .head { position: relative; height: 560px; color: #fff; overflow: hidden; flex: none;
@@ -242,9 +243,10 @@
   const poster = document.getElementById("poster");
   function fit() {
     if (matchMedia("print").matches) return;
-    const s = Math.min(1, (innerWidth - 40) / 1587);
+    const s = Math.min(1, (document.documentElement.clientWidth - 40) / 1587);
     poster.style.transform = `scale(${s})`;
-    poster.parentElement.style.height = 2245 * s + 90 + "px";
+    poster.parentElement.style.width = 1587 * s + "px";
+    poster.parentElement.style.height = 2245 * s + "px";
   }
   addEventListener("resize", fit); fit();
   addEventListener("beforeprint", () => { poster.style.transform = "none"; });

@@ -8,8 +8,9 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <style>
   html, body { height: 100%; overflow: hidden; background: #050b12; }
-  .stage { position: fixed; inset: 0; display: grid; place-items: center; }
-  .deck { width: 1600px; height: 900px; position: relative; transform-origin: center center; flex: none; }
+  .stage { position: fixed; inset: 0; overflow: hidden; }
+  /* מיקום מפורש (לא תלוי בכיוון ימין-לשמאל), כך שהשקופית תמיד במרכז המסך */
+  .deck { width: 1600px; height: 900px; position: absolute; left: 50%; top: 50%; transform-origin: 0 0; }
   .slide {
     position: absolute; inset: 0; overflow: hidden; border-radius: 6px;
     background: var(--paper); color: var(--ink);
@@ -190,6 +191,17 @@
   /* פקדים */
   .ui { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; background: rgba(8,19,31,.85); border: 1px solid rgba(255,255,255,.12); color: #c7d4df; padding: 6px 10px; border-radius: 99px; font-size: 14px; z-index: 10; opacity: 0; transition: opacity .3s; }
   body:hover .ui, .ui:focus-within { opacity: 1; }
+  @media (hover: none) { .ui { opacity: 1; } }
+  .rotate { display: none; }
+
+  /* טלפון במצב עומד: כל השקופיות אחת מתחת לשנייה, גלילה רגילה */
+  body.stack, html.stack { height: auto; overflow: auto; }
+  body.stack .stage { position: static; overflow: visible; padding: 12px 0 30px; }
+  body.stack .deck { position: static; transform: none !important; height: auto; margin: 0 auto; }
+  body.stack .slide { position: relative; opacity: 1; visibility: visible; width: 1600px; height: 900px; margin-bottom: 40px; border-radius: 24px; }
+  body.stack .anim { opacity: 1; transform: none; }
+  body.stack .ui, body.stack .bar, body.stack .notesPane { display: none !important; }
+  body.stack .rotate { display: flex; align-items: center; gap: 10px; justify-content: center; margin: 12px; padding: 12px 16px; border-radius: 14px; background: var(--gold); color: var(--night); font-weight: 700; font-size: 15px; text-align: center; }
   .ui button, .ui a { background: none; border: 0; color: inherit; cursor: pointer; font: inherit; padding: 6px 10px; border-radius: 99px; text-decoration: none; }
   .ui button:hover, .ui a:hover { background: rgba(255,255,255,.12); color: #fff; }
   .bar { position: fixed; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--gold), var(--crimson)); z-index: 10; transition: width .4s; }
@@ -201,7 +213,9 @@
     @page { size: 1600px 900px; margin: 0; }
     html, body { overflow: visible; height: auto; background: none; }
     .stage { position: static; display: block; }
-    .deck { transform: none !important; width: 1600px; height: auto; }
+    .deck { position: static; transform: none !important; zoom: 1 !important; width: 1600px; height: auto; }
+    .rotate { display: none !important; }
+    body.stack .slide { margin: 0; border-radius: 0; }
     .slide { position: relative; opacity: 1; visibility: visible; width: 1600px; height: 900px; break-after: page; border-radius: 0; }
     .anim { opacity: 1; transform: none; }
     .ui, .bar, .notesPane { display: none !important; }
@@ -230,6 +244,7 @@
   <symbol id="i-kestrel" viewBox="0 0 24 24"><path fill="currentColor" d="M12 6.5c-1 0-1.6.8-1.8 1.6C8 7.4 4.6 6.8 1.5 8.5c3 .6 5.6 2 7.6 3.6l1.5 1.1-1 6.8h4.8l-1-6.8 1.5-1.1c2-1.6 4.6-3 7.6-3.6-3.1-1.7-6.5-1.1-8.7-.4-.2-.8-.8-1.6-1.8-1.6z"/></symbol>
 </defs></svg>
 
+<div class="rotate">📱↻ סובבו את הטלפון לרוחב כדי לראות את המצגת במסך מלא</div>
 <div class="bar" id="bar"></div>
 <div class="stage"><div class="deck" id="deck">
 
@@ -474,11 +489,24 @@
   const deck = document.getElementById("deck");
   let cur = 0;
 
+  // טלפון עומד = רשימה נגללת; אחרת = מצגת רגילה
+  const portraitPhone = matchMedia("(max-width: 820px) and (orientation: portrait)");
   function fit() {
-    const s = Math.min(innerWidth / 1600, innerHeight / 900);
-    deck.style.transform = `scale(${s})`;
+    const stack = portraitPhone.matches && !document.body.classList.contains("printing");
+    document.body.classList.toggle("stack", stack);
+    document.documentElement.classList.toggle("stack", stack);
+    if (stack) {
+      deck.style.zoom = (document.documentElement.clientWidth - 16) / 1600;
+      deck.style.transform = "";
+    } else {
+      deck.style.zoom = "";
+      const s = Math.min(innerWidth / 1600, innerHeight / 900);
+      deck.style.transform = `scale(${s}) translate(-50%, -50%)`;
+    }
   }
-  addEventListener("resize", fit); fit();
+  addEventListener("resize", fit);
+  portraitPhone.addEventListener ? portraitPhone.addEventListener("change", fit) : portraitPhone.addListener(fit);
+  fit();
 
   function go(i) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
@@ -506,9 +534,19 @@
   function toggleNotes() { document.getElementById("notesPane").classList.toggle("show"); }
   function toggleFs() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
   document.querySelector(".stage").addEventListener("click", e => {
+    if (document.body.classList.contains("stack")) return;
     if (e.target.closest("a,button")) return;
     go(e.clientX < innerWidth / 2 ? cur + 1 : cur - 1);
   });
+  // החלקה באצבע (טלפון/טאבלט): החלקה ימינה = הבא, שמאלה = הקודם (כמו דפדוף בספר בעברית)
+  let tx = null, ty = null;
+  addEventListener("touchstart", e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  addEventListener("touchend", e => {
+    if (tx == null || document.body.classList.contains("stack")) return;
+    const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx > 0 ? cur + 1 : cur - 1);
+    tx = null;
+  }, { passive: true });
 
   /* ---- תוכן שנבנה מהמנוע ---- */
   document.getElementById("titleDrone").innerHTML = DroneArt.svg({ prefix: "t", labels: false, viewBox: "130 140 740 460" });
@@ -580,7 +618,7 @@
 
   const h = parseInt(location.hash.slice(1), 10);
   go(isNaN(h) ? 0 : h - 1);
-  if (new URLSearchParams(location.search).has("print")) slides.forEach(s => s.classList.add("on"));
+  if (new URLSearchParams(location.search).has("print")) { document.body.classList.add("printing"); fit(); slides.forEach(s => s.classList.add("on")); }
 })();
 </script>
 </body>
